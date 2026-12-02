@@ -374,8 +374,8 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black text-neutral-950 tracking-tight leading-tight">
-              Empowering Your Success <br className="hidden sm:inline" />
-              with Creative Expertise
+              Behind The Craft: <br className="hidden sm:inline" />
+              Engineered For Dominance
             </h2>
           </div>
 
