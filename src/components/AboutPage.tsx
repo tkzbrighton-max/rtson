@@ -16,12 +16,14 @@ import {
   Clock,
   Menu,
   Globe,
+  Briefcase,
+  Laptop,
   CheckCircle2
 } from 'lucide-react';
 import { sound } from '../lib/soundFx';
 import { StudioVideoModal } from './StudioVideoModal';
 
-// Clean, high-resolution photographic documentary landscape assets (NO baked-in text)
+// High-resolution photographic landscape assets (Clean, zero baked-in text)
 import africaSavannahImg from '../assets/images/africa_savannah_hero_1796213894083.jpg';
 import victoriaFallsImg from '../assets/images/victoria_falls_hero_1796213917089.jpg';
 import kilimanjaroSunsetImg from '../assets/images/kilimanjaro_sunset_hero_1796213957374.jpg';
@@ -42,76 +44,76 @@ interface DocumentarySlide {
   image: string;
   tagline: string;
   location: string;
-  coordinates: string;
+  serviceScope: string;
   quote: string;
   accentColor: string;
 }
 
-// 5 Distinct Changing Documentary Background Scenes with Specialized African Typography
+// 5 Arenas where R'tson Creations Digital Talent Empowers Clients & Solves Problems
 const DOCUMENTARY_SLIDES: DocumentarySlide[] = [
   {
-    id: 'savannah',
-    label: 'SAVANNAH',
-    kicker: 'SEVEN WORLDS ONE PLANET',
-    giantTitle: 'AFRICA',
-    territory: 'SERENGETI PLAINS',
+    id: 'enterprise',
+    label: 'ENTERPRISE',
+    kicker: 'WHERE DIGITAL TALENT DRIVES SCALE',
+    giantTitle: 'ENTERPRISE',
+    territory: 'CORPORATE & TECH ECOSYSTEMS',
     image: africaSavannahImg,
-    tagline: 'Home to the greatest wildlife gatherings on Earth. Uncompromising visual scale where fearless artistry meets raw nature.',
-    location: 'Serengeti & Great Rift Plains',
-    coordinates: '2.3333° S, 34.8333° E',
-    quote: 'The heart of world-class scale and majestic visual power.',
+    tagline: 'Empowering startups, financial institutions, and global corporations with architectural visual identities, pitch decks, and investor-ready digital assets.',
+    location: 'Startups • Tech Hubs • Global Finance',
+    serviceScope: 'Corporate Branding • SaaS & Web Apps',
+    quote: 'Architectural brand clarity that turns complex technology into market authority.',
     accentColor: '#ff6b00'
   },
   {
-    id: 'victoria_falls',
-    label: 'VICTORIA FALLS',
-    kicker: 'MOSI-OA-TUNYA • THE SMOKE THAT THUNDERS',
-    giantTitle: 'AFRICA',
-    territory: 'ZAMBEZI GORGE • ZIMBABWE',
+    id: 'ministries',
+    label: 'MINISTRIES',
+    kicker: 'DIVINE CRAFTSMANSHIP & VISUAL EXCELLENCE',
+    giantTitle: 'MINISTRIES',
+    territory: 'CHURCH CONFERENCES & GOSPEL SUMMITS',
     image: victoriaFallsImg,
-    tagline: 'Cascading power and radiant atmospheric double rainbows. The natural wonder that inspires Zimbabwean creative courage and majesty.',
-    location: 'Victoria Falls, Zimbabwe',
-    coordinates: '17.9243° S, 25.8572° E',
-    quote: 'Roaring perfection, natural prism lighting, and Zimbabwean heritage.',
+    tagline: 'Elevating faith-based gatherings, Sunday services, worship conferences, and international conventions with sculpted 3D gold typography and spiritual grandeur.',
+    location: 'Faith Communities • Global Crusades',
+    serviceScope: '3D Event Posters • Church Media Packs',
+    quote: 'Visual reverent excellence that commands attention and fills auditoriums.',
     accentColor: '#ff8800'
   },
   {
-    id: 'kilimanjaro',
-    label: 'KILIMANJARO',
-    kicker: 'ROOF OF THE CONTINENT',
-    giantTitle: 'AFRICA',
-    territory: 'GREAT RIFT HORIZONS',
+    id: 'commerce',
+    label: 'COMMERCE',
+    kicker: 'FOGRA39 COMMERCIAL OFFSET STANDARD',
+    giantTitle: 'COMMERCE',
+    territory: 'RETAIL, FMCG & INDUSTRIAL PACKAGING',
     image: kilimanjaroSunsetImg,
-    tagline: 'Towering above golden acacia savannahs at twilight. Eternal snow meeting warm African earth—the pinnacle of typographic stature.',
-    location: 'Mount Kilimanjaro Peak',
-    coordinates: '3.0674° S, 37.3556° E',
-    quote: 'Standing monumental above the plains of convention.',
+    tagline: 'Zero-defect FMCG product packaging, 300 DPI CMYK offset print separations, retail merchandise, and commercial labels built for mass press runs.',
+    location: 'Retail Chains • Manufacturing • Print Houses',
+    serviceScope: 'FMCG Packaging • Offset Pre-Press',
+    quote: 'Zero costly reprints. 100% true-to-life physical ink reproduction.',
     accentColor: '#ffa500'
   },
   {
-    id: 'namib',
-    label: 'NAMIB DUNES',
-    kicker: 'SCULPTED BY ANCIENT WINDS',
-    giantTitle: 'AFRICA',
-    territory: 'SOSSUSVLEI RED DUNES',
+    id: 'events',
+    label: 'EVENTS',
+    kicker: 'HIGH-IMPACT VIRAL CAMPAIGNS',
+    giantTitle: 'EVENTS',
+    territory: 'FESTIVALS, SUMMITS & CONCERTS',
     image: namibDunesImg,
-    tagline: 'Towering orange-red sand ridges sculpted with razor-sharp shadow contours. The essence of 3D volumetric extrusion and lighting mastery.',
-    location: 'Sossusvlei, Namib Desert',
-    coordinates: '24.7275° S, 15.3414° E',
-    quote: 'Geometric shadows and organic amber gradients carved by time.',
+    tagline: 'Commanding billboard displays and viral social media campaigns for stadium concerts, executive summits, album launches, and cultural festivals.',
+    location: 'Stadium Arenas • Urban Billboards • Digital Feeds',
+    serviceScope: 'Stadium Banners • Viral Promotions',
+    quote: 'From physical streets to digital screens—visual campaigns that stop the scroll.',
     accentColor: '#ff5500'
   },
   {
-    id: 'atelier',
-    label: 'HARARE ATELIER',
-    kicker: 'FOGRA39 COMMERCIAL STANDARD',
-    giantTitle: 'AFRICA',
-    territory: 'R\'TSON CREATIONS STUDIO',
+    id: 'creators',
+    label: 'CREATORS',
+    kicker: 'AFTERSHOOT AI & STUDIO ART DIRECTION',
+    giantTitle: 'CREATORS',
+    territory: 'PUBLIC LEADERS & DIGITAL CREATORS',
     image: prepressDominanceImg,
-    tagline: 'Born in Harare, engineering cultural emblems, 300 DPI pre-press separations, and gospel summit artwork commanding continental authority.',
-    location: 'Harare, Zimbabwe Studio',
-    coordinates: '17.8248° S, 31.0530° E',
-    quote: 'Zero costly reprints. 100% true-to-life physical ink output.',
+    tagline: 'Micro-pore portrait frequency separation, executive headshots, and AI-powered color grading tailored for founders, creators, and public leaders worldwide.',
+    location: 'Creator Studios • Executive Boards • Remote Brands',
+    serviceScope: 'High-End Retouch • Visual Direction',
+    quote: 'Pore-level fidelity and studio lighting mastery for modern leaders.',
     accentColor: '#ff6b00'
   }
 ];
@@ -171,12 +173,12 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="relative w-full overflow-x-hidden font-sans select-none bg-neutral-950 text-white">
       
       {/* ========================================================================= */}
-      {/* 1. CINEMATIC DOCUMENTARY HERO: BBC EARTH / AFRICA LANDING                  */}
-      {/* Dynamic photographic backgrounds changing behind monumental AFRICA text   */}
+      {/* 1. CINEMATIC DIGITAL TALENT HERO                                          */}
+      {/* Dynamic backgrounds with monumental sector titles and live sliding pin    */}
       {/* ========================================================================= */}
       <section className="relative w-full min-h-[94vh] sm:min-h-screen flex flex-col justify-between p-4 sm:p-8 lg:p-12 overflow-hidden select-none">
         
-        {/* Dynamic Background Images with Smooth Cross-Fade and Cinematic Slow Pan */}
+        {/* Dynamic Background Images with Smooth Cross-Fade */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-black">
           <AnimatePresence mode="wait">
             <motion.div
@@ -193,14 +195,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 className="w-full h-full object-cover object-center filter brightness-95 contrast-110" 
               />
               
-              {/* Cinematic Vignette & Atmospheric Contrast Gradient */}
+              {/* Atmospheric Vignette & Contrast Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/60 pointer-events-none" />
               <div className="absolute inset-0 bg-radial-at-c from-transparent via-black/25 to-black/85 pointer-events-none" />
             </motion.div>
           </AnimatePresence>
         </div>
 
-        {/* Top Documentary Navigation Header inside the frame (Exact BBC Earth Lockup) */}
+        {/* Top Documentary Navigation Header inside the frame */}
         <div className="relative z-20 flex items-center justify-between border-b border-white/15 pb-4 sm:pb-6 text-xs font-bold tracking-widest text-white/90">
           
           {/* Left: About Studio Navigation */}
@@ -222,11 +224,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               }}
               className="hidden md:inline hover:text-[#ff6b00] transition-colors cursor-pointer uppercase text-[11px]"
             >
-              Where To Watch
+              Studio Reel
             </button>
           </div>
 
-          {/* Center: BBC Earth Style Logo Lockup for R'tson Creations */}
+          {/* Center: R'tson Studio Brand Badge */}
           <div 
             onClick={() => onNavigate('home')} 
             className="flex items-center gap-1.5 cursor-pointer group"
@@ -259,8 +261,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </div>
 
         {/* ========================================================================= */}
-        {/* CENTERPIECE: HUGE MONUMENTAL "AFRICA" TYPOGRAPHY WITH WELL-EFFECTED DEPTH */}
-        {/* Crisp vector rendering against high-resolution African photography        */}
+        {/* CENTERPIECE: HUGE MONUMENTAL SECTOR TITLE WITH WELL-EFFECTED DEPTH        */}
+        {/* Dynamic sector name reflecting where digital talent solves problems       */}
         {/* ========================================================================= */}
         <div className="relative z-20 my-auto py-10 sm:py-16 md:py-20 text-center space-y-3 sm:space-y-4">
           
@@ -275,13 +277,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             {activeSlide.kicker}
           </motion.div>
 
-          {/* Monumental Headline: "AFRICA" with deep typographic effects */}
+          {/* Monumental Headline: "ENTERPRISE", "MINISTRIES", "COMMERCE", "EVENTS", "CREATORS" */}
           <motion.h1
             key={`title-${activeSlide.id}`}
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-5xl xs:text-6xl sm:text-8xl md:text-9xl lg:text-[140px] font-black tracking-[0.12em] sm:tracking-[0.24em] text-white uppercase select-none leading-none break-words"
+            className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[120px] font-black tracking-[0.08em] sm:tracking-[0.18em] text-white uppercase select-none leading-none break-words"
             style={{
               textShadow: '0 6px 18px rgba(0,0,0,0.9), 0 25px 60px rgba(0,0,0,0.95), 0 0 90px rgba(255,107,0,0.35)'
             }}
@@ -289,7 +291,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             {activeSlide.giantTitle}
           </motion.h1>
 
-          {/* Region / Territory Tag with Coordinates */}
+          {/* Territory / Field of Impact Tag */}
           <motion.div
             key={`territory-${activeSlide.id}`}
             initial={{ opacity: 0, y: -10 }}
@@ -297,24 +299,24 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             transition={{ delay: 0.25, duration: 0.5 }}
             className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 border border-white/25 text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase backdrop-blur-md shadow-2xl"
           >
-            <Compass className="w-3.5 h-3.5 text-[#ff6b00]" />
+            <Briefcase className="w-3.5 h-3.5 text-[#ff6b00]" />
             <span className="font-bold text-[#ff6b00]">{activeSlide.territory}</span>
             <span className="text-white/40">•</span>
-            <span className="text-zinc-300 font-mono text-[10px] hidden sm:inline">{activeSlide.coordinates}</span>
+            <span className="text-zinc-300 font-mono text-[10px] hidden sm:inline">{activeSlide.serviceScope}</span>
           </motion.div>
 
         </div>
 
         {/* ========================================================================= */}
         {/* BOTTOM CONTROLS & PIN TIMELINE BAR                                        */}
-        {/* The pin moves smoothly along the interactive bar as the background changes */}
+        {/* The pin moves smoothly along the interactive bar as the sector changes    */}
         {/* ========================================================================= */}
         <div className="relative z-20 flex flex-col space-y-4 border-t border-white/15 pt-4 sm:pt-6">
           
-          {/* Upper row: Narrative Quote + Trailer Button + Playback Control */}
+          {/* Upper row: Narrative Quote + Reel Button + Playback Control */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             
-            {/* Left (5 cols): Narrative Story Caption */}
+            {/* Left (5 cols): Impact & Problem-Solving Tagline */}
             <div className="md:col-span-5 space-y-1 text-left">
               <p className="text-xs sm:text-[13px] text-zinc-300 font-medium leading-relaxed max-w-md drop-shadow-md">
                 {activeSlide.tagline}
@@ -322,11 +324,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-2 text-[10px] font-mono text-[#ff8800]">
                 <span>{activeSlide.location}</span>
                 <span>•</span>
-                <span>{activeSlide.coordinates}</span>
+                <span>{activeSlide.serviceScope}</span>
               </div>
             </div>
 
-            {/* Center (3 cols): Bordered "WATCH TRAILER" CTA Button (BBC Earth style) */}
+            {/* Center (3 cols): Bordered "STUDIO SHOWCASE" CTA Button */}
             <div className="md:col-span-3 flex items-center justify-start md:justify-center">
               <button
                 type="button"
@@ -337,7 +339,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 className="w-full sm:w-auto px-6 py-2.5 sm:py-3 rounded-none border border-white/80 hover:border-[#ff6b00] hover:bg-[#ff6b00] hover:text-black text-white font-mono font-bold text-xs uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-xl backdrop-blur-xs flex items-center justify-center gap-2 group min-h-[44px]"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Watch Trailer</span>
+                <span>Watch Studio Reel</span>
               </button>
             </div>
 
@@ -365,8 +367,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   type="button"
                   onClick={handlePrevSlide}
                   className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#ff6b00] transition-colors cursor-pointer"
-                  title="Previous Background Scene"
-                  aria-label="Previous scene"
+                  title="Previous Digital Sector"
+                  aria-label="Previous sector"
                 >
                   <ArrowLeft className="w-5 h-5" />
                 </button>
@@ -374,8 +376,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   type="button"
                   onClick={handleNextSlide}
                   className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#ff6b00] transition-colors cursor-pointer"
-                  title="Next Background Scene"
-                  aria-label="Next scene"
+                  title="Next Digital Sector"
+                  aria-label="Next sector"
                 >
                   <ArrowRight className="w-5 h-5" />
                 </button>
@@ -385,7 +387,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </div>
 
           {/* ===================================================================== */}
-          {/* THE PIN TIMELINE BAR: The pin actively slides as backgrounds change   */}
+          {/* THE PIN TIMELINE BAR: The pin actively slides as sectors change       */}
           {/* ===================================================================== */}
           <div className="relative w-full pt-6 pb-2">
             
@@ -462,7 +464,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                   >
                     <span>{slide.label}</span>
                     <span className="text-[9px] font-normal text-zinc-500 hidden md:block">
-                      {slide.location.split('•')[0].split(',')[0]}
+                      {slide.location.split('•')[0].trim()}
                     </span>
                   </button>
                 );
@@ -476,27 +478,27 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. DOCUMENTARY CHAPTERS: THE STORY OF BRIGHTON & R'TSON CREATIONS          */}
+      {/* 2. WHERE DIGITAL TALENT SOLVES PROBLEMS & DRIVES GROWTH                   */}
       {/* Editorial layout detailing origin, design philosophy, tools & standards    */}
       {/* ========================================================================= */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
         
-        {/* Chapter 01: The Founder's Odyssey */}
+        {/* Chapter 01: Where Digital Talent Creates Value */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           
           <div className="lg:col-span-5 space-y-5 text-left">
             <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
-              Documentary Chapter 01
+              Digital Studio Chapter 01
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-              From Harare Streets to <br />
-              Pan-African Command.
+              Where Digital Talent <br />
+              Solves Real Problems.
             </h2>
             <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-              Brighton established R'tson Creations with a solitary conviction: that African faith-based and commercial graphic design should rival the world's most sophisticated creative agencies.
+              Brighton founded R'tson Creations on a single principle: that high-end digital design and pre-press precision should be a driving catalyst for growing businesses, international ministries, and modern organizations.
             </p>
             <p className="text-sm text-zinc-400 leading-relaxed font-normal">
-              By rejecting generic internet templates and embracing custom mathematical 3D gold extrusion, dramatic studio chiaroscuro lighting, and strict pre-press color separations, the studio grew into an international powerhouse serving clients across Zimbabwe, South Africa, Botswana, the UK, and the USA.
+              By replacing generic templates with custom mathematical 3D gold extrusion, strict pre-press color separations, and strategic art direction, our digital studio serves corporate tech ventures, church conferences, retail FMCG brands, and global creators across Africa, the UK, and the USA.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
@@ -505,7 +507,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('order')}
                 className="px-6 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ff6b00]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer min-h-[44px]"
               >
-                <span>Commission Brighton</span>
+                <span>Commission A Project</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -514,7 +516,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                 onClick={() => onNavigate('products')}
                 className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider border border-white/20 transition-colors cursor-pointer min-h-[44px]"
               >
-                <span>View Rate Cards</span>
+                <span>Explore Services &amp; Rates</span>
               </button>
             </div>
           </div>
@@ -531,7 +533,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-left">
                 <div>
                   <h3 className="text-lg font-black text-white">Brighton (Takudzwa)</h3>
-                  <p className="text-xs text-zinc-300 font-mono">Founder &amp; Pre-Press Director &bull; R'tson Creations</p>
+                  <p className="text-xs text-zinc-300 font-mono">Creative Lead &amp; Pre-Press Director &bull; R'tson Creations</p>
                 </div>
                 <div className="w-10 h-10 rounded-full bg-[#ff6b00] text-black flex items-center justify-center font-black text-xs shadow-md">
                   RC
@@ -542,20 +544,20 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
 
         </section>
 
-        {/* Chapter 02: Core Pillars of Craft */}
+        {/* Chapter 02: Core Pillars of Digital Craft */}
         <section className="space-y-10 text-left">
           
           <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
-                Documentary Chapter 02
+                Digital Studio Chapter 02
               </span>
               <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                The Anatomy of African Visual Power
+                The Pillars of High-Impact Digital Craft
               </h2>
             </div>
             <p className="text-xs text-zinc-400 font-mono max-w-xs">
-              Engineered for maximum emotional reverence and commercial conversion.
+              Calibrated for maximum emotional resonance, brand credibility, and commercial conversion.
             </p>
           </div>
 
@@ -565,9 +567,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="w-10 h-10 rounded-xl bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center font-bold">
                 <Flame className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-black text-white">Sculpted 3D Typography</h3>
+              <h3 className="text-lg font-black text-white">Volumetric 3D Brand Assets</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                Every title letter is sculpted with volumetric beveling, chrome and gold shaders, and specular reflection highlights that leap off physical print boards.
+                Every title and logo is sculpted with custom volumetric bevels, metallic chrome/gold shaders, and realistic lighting that leaps off physical print boards and digital feeds.
               </p>
             </div>
 
@@ -577,7 +579,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               </div>
               <h3 className="text-lg font-black text-white">Frequency Separation Retouch</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                Guest minister and executive portraits are isolated with hair-strand micro-detail, authentic skin pore retention, and directional rim lighting.
+                Guest minister portraits, executive headshots, and model imagery isolated with hair-strand precision, authentic skin pore retention, and directional studio rim lights.
               </p>
             </div>
 
@@ -585,7 +587,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
               <div className="w-10 h-10 rounded-xl bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center font-bold">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-black text-white">FOGRA39 Press Calibration</h3>
+              <h3 className="text-lg font-black text-white">FOGRA39 Commercial Pre-Press</h3>
               <p className="text-xs text-zinc-400 leading-relaxed font-normal">
                 Calibrated against international press standards with full bleed margins, total ink limit compliance, and zero pixelation on billboard scaling.
               </p>
@@ -600,15 +602,15 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff6b00]/10 rounded-full blur-3xl pointer-events-none" />
           
           <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
-            Documentary Series Final Chapter
+            Work With Our Atelier
           </span>
 
           <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight max-w-2xl mx-auto">
-            Ready to Experience the African Creative Standard?
+            Ready to Put World-Class Digital Talent to Work?
           </h2>
 
           <p className="text-xs sm:text-sm text-zinc-300 max-w-xl mx-auto leading-relaxed">
-            Whether preparing for an international summit, a Sunday service crusade, or corporate rebrand, Brighton and our atelier are ready to bring your vision to life.
+            Whether preparing for an enterprise rebrand, a Sunday worship conference, retail packaging rollout, or digital campaign, Brighton and our atelier are ready to deliver.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
