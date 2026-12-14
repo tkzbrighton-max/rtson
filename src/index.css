@@ -50,17 +50,41 @@
   padding-top: env(safe-area-inset-top, 1rem);
 }
 
-/* Studio Refined Charcoal Slate and Electric Orange Utility Classes */
-.bg-navy-dark {
-  background-color: #12151a;
+/* Blueprint Core Palette: Deep navy #101722 | Studio orange #FF6B00 | White #FFFFFF | Slate #657181 */
+.bg-deep-navy {
+  background-color: #101722;
 }
 
 .bg-navy-surface {
-  background-color: #181c24;
+  background-color: #151e2c;
 }
 
 .bg-navy-card {
-  background-color: #1e232d;
+  background-color: #1a2536;
+}
+
+.text-studio-orange {
+  color: #ff6b00;
+}
+
+.bg-studio-orange {
+  background-color: #ff6b00;
+}
+
+.text-blueprint-slate {
+  color: #657181;
+}
+
+.border-blueprint-slate {
+  border-color: rgba(101, 113, 129, 0.25);
+}
+
+.container-blueprint {
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 .bg-gradient-navy-orange {

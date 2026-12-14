@@ -49,8 +49,8 @@ export const Footer: React.FC<FooterProps> = ({
   }, []);
 
   return (
-    <footer id="app-footer" className="relative z-10 bg-[#12151a] text-slate-300 border-t border-white/10 pt-14 pb-0 overflow-hidden shadow-2xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-12">
+    <footer id="app-footer" className="relative z-10 bg-[#101722] text-slate-300 border-t border-white/10 pt-14 pb-0 overflow-hidden shadow-2xl">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pb-12 space-y-12">
         
         {/* Top Studio Grid: Bio, Service Directory & Direct Contact */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
@@ -178,7 +178,7 @@ export const Footer: React.FC<FooterProps> = ({
 
       {/* Bottom Layer: Pure White Background Bar with Copyright & Studio Links */}
       <div className="w-full bg-white text-slate-900 border-t border-slate-200 py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <div className="text-slate-900 font-bold tracking-tight">
             © {new Date().getFullYear()} R'tson Creations. All Rights Reserved. Graphic Design & Full-Stack Studio.
           </div>

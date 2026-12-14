@@ -69,41 +69,48 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="w-full bg-white/95 text-neutral-900 border-b border-neutral-200 sticky top-0 z-50 backdrop-blur-md shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+    <header className="w-full bg-[#101722] text-white border-b border-white/10 sticky top-0 z-50 backdrop-blur-md">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
         
-        {/* Brand Logo Left (Optibiz / R'tson Creations) */}
+        {/* Brand Logo Left: R'TSON CREATIONS */}
         <div 
           onClick={() => handleLinkClick('home')} 
           className="flex items-center gap-3 cursor-pointer shrink-0"
         >
-          <RtsonLogo size="md" textColor="dark" showSubtitle={false} />
+          <div className="flex items-center gap-2">
+            <span className="font-black text-base sm:text-lg tracking-wider text-white uppercase">
+              R'TSON <span className="text-[#ff6b00]">CREATIONS</span>
+            </span>
+          </div>
         </div>
 
-        {/* Center Floating Capsule Navigation */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2 px-3 py-1.5 rounded-full bg-neutral-100 border border-neutral-200/80 shadow-inner text-xs font-bold tracking-wide">
+        {/* Center Primary Links: HOME ABOUT SERVICES RETOUCH CONTACT (Clean unboxed typography) */}
+        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-bold uppercase tracking-wider">
           {navLinks.map((link) => {
             const isActive = activePage === link.id;
             return (
               <button
                 key={link.id}
                 onClick={() => handleLinkClick(link.id)}
-                className={`relative px-3.5 py-1.5 rounded-full transition-all cursor-pointer whitespace-nowrap ${
+                className={`relative py-2 transition-all cursor-pointer whitespace-nowrap ${
                   isActive 
-                    ? 'bg-[#ff6b00] text-black font-black shadow-md shadow-[#ff6b00]/30' 
-                    : 'text-neutral-700 hover:text-black hover:bg-white'
+                    ? 'text-white font-black' 
+                    : 'text-[#657181] hover:text-white'
                 }`}
               >
-                {link.label}
+                <span>{link.label}</span>
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#ff6b00]" />
+                )}
               </button>
             );
           })}
         </nav>
 
-        {/* Right: Admin (if visible) + "Get A Quote" / "Start Order" Capsule Button */}
+        {/* Right: Admin (if visible) + "START A PROJECT ■" Button */}
         <div className="flex items-center gap-3 shrink-0">
           
-          {/* Admin Terminal Button (Strictly Visible Only to Owner) */}
+          {/* Admin Terminal Button (Visible to Owner) */}
           {isAdminVisible && (
             <button
               type="button"
@@ -111,24 +118,22 @@ export const Navbar: React.FC<NavbarProps> = ({
                 sound.playClick();
                 onOpenAdmin();
               }}
-              className="px-3.5 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-[#ff6b00] font-mono font-bold text-[11px] flex items-center gap-1.5 shadow-xs cursor-pointer transition-all border border-neutral-300"
-              title="Designer Admin Terminal (Visible Only to You)"
+              className="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-[#ff6b00] font-mono font-bold text-[11px] flex items-center gap-1.5 transition-all border border-white/10 cursor-pointer"
+              title="Designer Admin Terminal (Owner)"
             >
               <Lock className="w-3 h-3 text-[#ff6b00]" />
               <span className="hidden sm:inline">Admin</span>
             </button>
           )}
 
-          {/* "Get A Quote" Capsule Button with Arrow in Circle (Orange & White Contrast) */}
+          {/* Primary Blueprint CTA: START A PROJECT ■ */}
           <button
             type="button"
             onClick={() => handleLinkClick('order')}
-            className="px-3 sm:px-5 py-1.5 sm:py-2.5 rounded-full bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-[11px] sm:text-xs uppercase tracking-wider transition-all duration-300 shadow-md shadow-[#ff6b00]/25 cursor-pointer flex items-center gap-1.5 sm:gap-2 group hover:scale-[1.02] active:scale-95 shrink-0"
+            className="px-4 sm:px-5 py-2.5 sm:py-3 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 group hover:shadow-lg hover:shadow-[#ff6b00]/20 active:scale-95 shrink-0"
           >
-            <span>Get A Quote</span>
-            <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-black text-white flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-              <ArrowRight className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-white" />
-            </div>
+            <span>START A PROJECT</span>
+            <span className="text-black font-black text-[10px]">■</span>
           </button>
 
           {/* Mobile Hamburger Toggle */}
@@ -138,18 +143,18 @@ export const Navbar: React.FC<NavbarProps> = ({
               sound.playClick();
               setMobileMenuOpen(!mobileMenuOpen);
             }}
-            className="md:hidden p-2 rounded-xl text-neutral-900 hover:bg-neutral-100 transition-colors cursor-pointer"
+            className="md:hidden p-2 rounded text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-black" /> : <Menu className="w-6 h-6 text-black" />}
+            {mobileMenuOpen ? <X className="w-6 h-6 text-white" /> : <Menu className="w-6 h-6 text-white" />}
           </button>
 
         </div>
       </div>
 
-      {/* Mobile Menu Dropdown (Crisp White with Orange Accents) */}
+      {/* Mobile Menu Dropdown (Deep Navy matching blueprint) */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-neutral-200 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+        <div className="md:hidden bg-[#101722] border-b border-white/10 px-4 pt-3 pb-6 space-y-3 shadow-2xl">
           <div className="space-y-1">
             {navLinks.map((link) => {
               const isActive = activePage === link.id;
@@ -157,10 +162,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   key={link.id}
                   onClick={() => handleLinkClick(link.id)}
-                  className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${
+                  className={`w-full text-left px-4 py-3 rounded text-xs font-black uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-between ${
                     isActive 
-                      ? 'bg-[#ff6b00] text-black font-black shadow-md' 
-                      : 'text-neutral-700 hover:bg-neutral-100 hover:text-black'
+                      ? 'bg-[#ff6b00] text-black font-black' 
+                      : 'text-[#657181] hover:bg-white/5 hover:text-white'
                   }`}
                 >
                   <span>{link.label}</span>
@@ -170,20 +175,18 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </div>
 
-          <div className="pt-3 border-t border-neutral-200 flex items-center justify-between">
-            {/* Social Tag */}
-            <div className="flex items-center gap-2 text-xs font-bold text-neutral-600">
-              <span className="w-5 h-5 rounded-full bg-[#ff6b00] text-black flex items-center justify-center text-[10px] font-black">
-                f
-              </span>
-              <span className="w-5 h-5 rounded-full bg-black text-white flex items-center justify-center text-[10px] font-black">
-                ig
-              </span>
-              <span className="font-mono text-[11px] text-[#ff6b00]">@rtsoncreations</span>
-            </div>
-
-            {/* Admin option in mobile drawer if owner */}
-            {isAdminVisible && (
+          <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-[#657181]">
+            <span>Harare, Zimbabwe</span>
+            <button
+              onClick={() => handleLinkClick('order')}
+              className="text-[#ff6b00] font-bold uppercase tracking-wider text-[11px]"
+            >
+              Start Order →
+            </button>
+          </div>
+          {/* Admin option in mobile drawer if owner */}
+          {isAdminVisible && (
+            <div className="pt-2">
               <button
                 type="button"
                 onClick={() => {
@@ -191,15 +194,16 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileMenuOpen(false);
                   onOpenAdmin();
                 }}
-                className="px-3 py-1.5 rounded-full bg-neutral-100 text-[#ff6b00] border border-neutral-300 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3 py-1.5 rounded bg-white/5 text-[#ff6b00] border border-white/10 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Lock className="w-3 h-3 text-[#ff6b00]" />
-                <span>Admin</span>
+                <span>Admin Terminal</span>
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       )}
     </header>
   );
 };
+

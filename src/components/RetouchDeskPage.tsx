@@ -312,19 +312,19 @@ export const RetouchDeskPage: React.FC<RetouchDeskPageProps> = ({
       {/* 1. CINEMATIC HERO: EDITORIAL REDESIGN FOR PHOTO RETOUCHING                */}
       {/* High-impact presentation with live Aftershoot AI branding and direct CTAs */}
       {/* ========================================================================= */}
-      <section className="relative w-full bg-gradient-to-b from-[#141822] via-[#0e1117] to-[#0e1117] border-b border-white/10 pt-10 sm:pt-16 pb-12 sm:pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative w-full bg-[#101722] border-b border-white/10 pt-10 sm:pt-16 pb-12 sm:pb-20 px-4 sm:px-6 overflow-hidden">
         
         {/* Ambient atmospheric glow in Studio Orange & Cyan */}
         <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#ff6b00]/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute top-1/3 left-10 w-80 h-80 bg-[#06b6d4]/10 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto space-y-10 relative z-10">
+        <div className="max-w-[1240px] mx-auto space-y-10 relative z-10">
           
           {/* Top Breadcrumb & Status */}
           <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="flex items-center gap-2">
               <span className="font-mono text-[11px] font-bold text-[#ff6b00] uppercase tracking-widest">
-                R'tson Creations Atelier
+                PHOTO RETOUCHING STUDIO
               </span>
               <span className="text-white/40">•</span>
               <span className="text-zinc-400 font-mono text-[11px]">
@@ -338,25 +338,21 @@ export const RetouchDeskPage: React.FC<RetouchDeskPageProps> = ({
             </div>
           </div>
 
-          {/* Hero Headline & Value Proposition Grid */}
+          {/* Hero Headline & Value Proposition Grid (Blueprint Page 6) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Column (7 cols): Editorial Typography */}
             <div className="lg:col-span-7 space-y-6 text-left">
               
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-zinc-200 text-xs font-bold tracking-wide">
-                <Sparkles className="w-3.5 h-3.5 text-[#ff6b00]" />
-                <span>Next-Gen Portrait Mastery</span>
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+                <span>PHOTO RETOUCHING STUDIO</span>
               </div>
 
-              <h1 className="text-3xl xs:text-4xl sm:text-6xl font-black text-white tracking-tight leading-[1.08]">
-                Pore-Level Fidelity. <br />
-                <span className="text-[#ff6b00]">
-                  Volumetric Studio Rim Light.
-                </span>
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-white tracking-tight leading-[1.08]">
+                Upload, review and refine images with a clear, guided workflow.
               </h1>
 
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed font-normal max-w-xl">
+              <p className="text-sm sm:text-base text-[#657181] leading-relaxed font-normal max-w-xl">
                 We eliminate artificial plastic skin and muddy print shadows. Every portrait is sculpted with mathematical frequency separation, micro hair-strand isolation, and FOGRA39 CMYK calibration engineered to dominate 300 DPI billboard prints and digital summit campaigns.
               </p>
 
@@ -471,7 +467,7 @@ export const RetouchDeskPage: React.FC<RetouchDeskPageProps> = ({
       {/* ========================================================================= */}
       <section id="retouch-workbench" className="relative w-full py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#0e1117]">
         
-        <div className="max-w-7xl mx-auto space-y-8">
+        <div className="max-w-[1240px] mx-auto space-y-8">
           
           {/* Workbench Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-white/10 text-left">
@@ -1006,9 +1002,9 @@ export const RetouchDeskPage: React.FC<RetouchDeskPageProps> = ({
       {/* 3. TRANSFORMATION SHOWCASE CARDS: EDITORIAL BEFORE / AFTER EXAMPLES        */}
       {/* Visual proof across Gospel, Executive, and Editorial disciplines          */}
       {/* ========================================================================= */}
-      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#12161f]">
+      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 border-b border-white/10 bg-[#12161f]">
         
-        <div className="max-w-7xl mx-auto space-y-12">
+        <div className="max-w-[1240px] mx-auto space-y-12">
           
           <div className="text-center space-y-3 max-w-2xl mx-auto">
             <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
@@ -1180,9 +1176,9 @@ export const RetouchDeskPage: React.FC<RetouchDeskPageProps> = ({
       {/* ========================================================================= */}
       {/* 4. THE 4 PILLARS OF STUDIO RETOUCHING EXCELLENCE                           */}
       {/* ========================================================================= */}
-      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 lg:px-8 border-b border-white/10 bg-[#0e1117]">
+      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 border-b border-white/10 bg-[#0e1117]">
         
-        <div className="max-w-7xl mx-auto space-y-12 text-left">
+        <div className="max-w-[1240px] mx-auto space-y-12 text-left">
           
           <div className="space-y-2 border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>

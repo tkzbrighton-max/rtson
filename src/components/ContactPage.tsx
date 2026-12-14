@@ -144,186 +144,196 @@ END:VCARD`;
   };
 
   return (
-    <div className="w-full min-h-screen bg-white text-slate-800 relative selection:bg-[#ff6b00] selection:text-black font-sans">
+    <div className="w-full min-h-screen bg-[#101722] text-white relative selection:bg-[#ff6b00] selection:text-black font-sans">
       
       {/* ========================================================================= */}
-      {/* SECTION 1: HERO HEADER BANNER ("Contact Us")                               */}
-      {/* Cinematic background, clean title and electric orange breadcrumb          */}
+      {/* 06 | CONTACT HERO BANNER (Blueprint Page 7)                               */}
+      {/* Kicker: LET'S MAKE SOMETHING GREAT                                        */}
+      {/* Headline: Tell us about the project. We’ll help shape the next step.      */}
+      {/* Right: Featured Visual / Project Image                                    */}
       {/* ========================================================================= */}
-      <section className="relative w-full py-16 sm:py-24 md:py-28 px-4 sm:px-6 lg:px-8 bg-black overflow-hidden">
-        {/* Background photo */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={studioTeamCollabImg} 
-            alt="Studio Design Team Collaboration Background" 
-            className="w-full h-full object-cover object-center grayscale contrast-110 opacity-40"
-          />
-          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-black to-transparent pointer-events-none" />
-        </div>
+      <section className="relative w-full border-b border-white/10 pt-10 sm:pt-16 pb-14 sm:pb-20 overflow-hidden">
+        <div 
+          className="absolute inset-0 pointer-events-none opacity-[0.035]"
+          style={{
+            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
+            backgroundSize: '28px 28px'
+          }}
+        />
 
-        <div className="max-w-7xl mx-auto relative z-10 flex flex-col items-start justify-center">
-          <div className="p-6 sm:p-8 rounded-3xl bg-black/75 backdrop-blur-md border border-white/15 shadow-2xl max-w-2xl">
-            {/* Breadcrumb: Home / Contact Us */}
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm font-medium text-zinc-300 mb-2 sm:mb-3 animate-fade-in-up">
-              <button 
-                type="button" 
-                onClick={() => onNavigate('home')} 
-                className="hover:text-[#ff6b00] transition-colors cursor-pointer"
-              >
-                Home
-              </button>
-              <span className="text-[#ff6b00] font-bold">/</span>
-              <span className="text-[#ff6b00] font-semibold">Contact Us</span>
-            </nav>
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            
+            {/* Left Column (7 cols): Typography */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+                <span>LET'S MAKE SOMETHING GREAT</span>
+              </div>
 
-            {/* Heading in bold white */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="text-4xl sm:text-5xl md:text-6xl font-black text-white tracking-tight drop-shadow-xl"
-            >
-              Contact Us
-            </motion.h1>
+              {/* Main Headline from Blueprint Page 7 */}
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-white tracking-tight leading-[1.08]">
+                Tell us about the project. We’ll help shape the next step.
+              </h1>
 
-            {/* Quote notice */}
-            <div className="mt-4 pt-2 animate-fade-in-up delay-100">
-              <button
-                type="button"
-                onClick={() => onNavigate('order')}
-                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-[#ff6b00] text-xs font-semibold backdrop-blur-md transition-all cursor-pointer shadow-sm"
-              >
-                <span>Need an instant itemized price quote or place an order?</span>
-                <span className="underline decoration-[#ff6b00] flex items-center gap-1 font-bold">
-                  Go to Start Order <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </button>
+              <p className="text-sm sm:text-base text-[#657181] leading-relaxed max-w-xl font-normal">
+                Whether you need a flagship church event poster, corporate web platform, or full brand identity, our studio desk is ready to execute with rapid turnarounds and zero reprint defects.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={scrollToForm}
+                  className="px-6 py-3 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-[#ff6b00]/20 cursor-pointer"
+                >
+                  <span>SUBMIT INQUIRY</span>
+                  <ArrowRight className="w-4 h-4 text-black" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate('order')}
+                  className="px-6 py-3 rounded bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
+                >
+                  <span>START ORDER</span>
+                  <span className="text-black font-black text-[10px]">■</span>
+                </button>
+              </div>
+
             </div>
+
+            {/* Right Column (5 cols): FEATURED VISUAL / PROJECT IMAGE */}
+            <div className="lg:col-span-5 relative flex items-center justify-center">
+              <div className="relative w-full max-w-[440px] rounded-2xl overflow-hidden border border-white/15 bg-[#151e2c] shadow-2xl group">
+                <div className="px-4 py-2.5 bg-[#101722]/90 border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-[#657181]">
+                  <span className="text-white font-bold tracking-wider uppercase text-[10px]">
+                    STUDIO DESK
+                  </span>
+                  <span className="text-[#ff6b00] font-bold">ACTIVE ENQUIRIES</span>
+                </div>
+
+                <div className="relative aspect-[4/3] overflow-hidden bg-black/40">
+                  <img 
+                    src={studioCreativeDeskImg} 
+                    alt="Creative Studio Desk" 
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101722] via-transparent to-transparent opacity-80" />
+                  
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#101722]/90 border border-white/15 backdrop-blur-md">
+                    <div className="text-[10px] font-mono text-[#ff6b00] uppercase font-bold">
+                      Direct Dispatch
+                    </div>
+                    <div className="text-sm font-black text-white font-mono lowercase">
+                      info@rtsoncreations.co.zw
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
       {/* SECTION 2: "GET IN TOUCH" DUAL COLUMN SECTION                              */}
-      {/* Mirrored from sample:                                                     */}
-      {/* Left: Kicker "CONTACT US", Title "Get In Touch", Description & 4 Items    */}
-      {/* Right: Clean modern form with Submit Button                               */}
+      {/* Left: Direct contact channels & Studio info                               */}
+      {/* Right: Structured form (Contact details + Project brief + Submission)      */}
       {/* ========================================================================= */}
-      <section id="contact-form-section" className="w-full py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-16 items-start">
+      <section id="contact-form-section" className="w-full py-16 sm:py-24 px-4 sm:px-6 bg-[#101722]">
+        <div className="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 sm:gap-14 lg:gap-16 items-start">
           
           {/* Left Column (5 Cols on LG): Info & 4 Contact Items */}
-          <div className="lg:col-span-5 space-y-6">
+          <div className="lg:col-span-5 space-y-6 text-left">
             
-            {/* Kicker & Heading with smooth text animation */}
+            {/* Kicker & Heading */}
             <div className="space-y-2">
-              <span className="text-xs sm:text-sm font-black uppercase tracking-widest text-[#ff6b00] block">
-                CONTACT US
+              <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#ff6b00] block">
+                DIRECT CHANNELS
               </span>
-              <motion.h2 
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-50px' }}
-                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight"
-              >
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
                 Get In <span className="text-[#ff6b00]">Touch</span>
-              </motion.h2>
+              </h2>
             </div>
 
             {/* Subtitle Description */}
-            <motion.p 
-              initial={{ opacity: 0, y: 14 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal"
-            >
-              We create stunning, user-friendly websites and 300 DPI pre-press graphic designs that help you stand out, connect with your audience and grow your brand online. Reach out directly or send us a message.
-            </motion.p>
+            <p className="text-sm text-[#657181] leading-relaxed font-normal">
+              We create commanding 300 DPI pre-press graphic designs, corporate visual identities, and responsive web applications. Reach out directly or dispatch a brief below.
+            </p>
 
             {/* 4 Contact Items in 2x2 Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               
               {/* Item 1: Studio Official Dispatch Email */}
-              <div className="flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-black border border-white/10 text-[#ff6b00] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#ff6b00] group-hover:text-black transition-all shadow-xs">
+              <div className="p-4 rounded-xl bg-[#151e2c] border border-white/10 space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center">
                   <Mail className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                    Official Info Email
-                  </h3>
-                  <div className="flex items-center gap-1.5 mt-0.5">
-                    <a 
-                      href={`mailto:${emailMain}`}
-                      onClick={() => sound.playClick()}
-                      className="text-xs text-slate-900 hover:text-[#ff6b00] font-bold transition-colors break-all lowercase font-mono"
-                    >
-                      {emailMain}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(emailMain)}
-                      className="text-slate-400 hover:text-[#ff6b00] transition-colors cursor-pointer shrink-0"
-                      title="Copy Email"
-                    >
-                      {isCopiedEmail ? <Check className="w-3.5 h-3.5 text-[#ff6b00]" /> : <Copy className="w-3.5 h-3.5" />}
-                    </button>
-                  </div>
-                  <span className="text-[10px] text-slate-500 block">Direct studio message recipient</span>
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                  Official Email
+                </h3>
+                <div className="flex items-center gap-1.5">
+                  <a 
+                    href={`mailto:${emailMain}`}
+                    onClick={() => sound.playClick()}
+                    className="text-xs text-[#ff6b00] hover:underline font-mono font-bold break-all lowercase"
+                  >
+                    {emailMain}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => copyToClipboard(emailMain)}
+                    className="text-[#657181] hover:text-white transition-colors cursor-pointer shrink-0"
+                    title="Copy Email"
+                  >
+                    {isCopiedEmail ? <Check className="w-3.5 h-3.5 text-[#ff6b00]" /> : <Copy className="w-3.5 h-3.5" />}
+                  </button>
                 </div>
               </div>
 
               {/* Item 2: Studio Working Hours */}
-              <div className="flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-black border border-white/10 text-[#ff6b00] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#ff6b00] group-hover:text-black transition-all shadow-xs">
+              <div className="p-4 rounded-xl bg-[#151e2c] border border-white/10 space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center">
                   <Clock className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                    Studio Desk Hours
-                  </h3>
-                  <p className="text-xs text-slate-600 font-medium mt-0.5 leading-snug">
-                    Mon – Sat: 08:00 – 19:00 CAT
-                  </p>
-                  <span className="text-[10px] text-[#ff6b00] font-bold block">Rapid Response via Info Email</span>
-                </div>
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                  Studio Desk Hours
+                </h3>
+                <p className="text-xs text-[#657181] font-mono leading-snug">
+                  Mon – Sat: 08:00 – 19:00 CAT
+                </p>
               </div>
 
-              {/* Item 3: Websites */}
-              <div className="flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-black border border-white/10 text-[#ff6b00] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#ff6b00] group-hover:text-black transition-all shadow-xs">
+              {/* Item 3: Website Domain */}
+              <div className="p-4 rounded-xl bg-[#151e2c] border border-white/10 space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center">
                   <Globe className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                    Websites
-                  </h3>
-                  <a 
-                    href={`https://${websiteUrl}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-slate-600 hover:text-[#ff6b00] font-medium transition-colors mt-0.5 block"
-                  >
-                    {websiteUrl}
-                  </a>
-                </div>
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                  Domain
+                </h3>
+                <a 
+                  href={`https://${websiteUrl}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-[#657181] hover:text-white font-mono transition-colors block"
+                >
+                  {websiteUrl}
+                </a>
               </div>
 
               {/* Item 4: Address */}
-              <div className="flex items-start gap-3.5 group">
-                <div className="w-10 h-10 rounded-xl bg-black border border-white/10 text-[#ff6b00] flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:bg-[#ff6b00] group-hover:text-black transition-all shadow-xs">
+              <div className="p-4 rounded-xl bg-[#151e2c] border border-white/10 space-y-2">
+                <div className="w-8 h-8 rounded-lg bg-[#ff6b00]/10 text-[#ff6b00] flex items-center justify-center">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <div>
-                  <h3 className="text-xs sm:text-sm font-bold text-slate-900">
-                    Address
-                  </h3>
-                  <p className="text-xs text-slate-600 font-medium mt-0.5 leading-snug">
-                    {addressText}
-                  </p>
-                </div>
+                <h3 className="text-xs font-bold text-white uppercase tracking-wider">
+                  Location
+                </h3>
+                <p className="text-xs text-[#657181] leading-snug">
+                  {addressText}
+                </p>
               </div>
 
             </div>
@@ -333,7 +343,7 @@ END:VCARD`;
               <button
                 type="button"
                 onClick={handleDownloadVCard}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-all cursor-pointer min-h-[40px]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-white/5 hover:bg-white/10 text-white text-xs font-bold transition-all border border-white/10 cursor-pointer min-h-[40px]"
               >
                 <Download className="w-3.5 h-3.5 text-[#ff6b00]" />
                 <span>Save Studio vCard</span>
@@ -345,34 +355,34 @@ END:VCARD`;
                   sound.playClick();
                   setIsQrModalOpen(true);
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-slate-900 text-xs font-bold transition-all cursor-pointer border border-orange-200 min-h-[40px]"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-white/5 hover:bg-white/10 text-[#ff6b00] text-xs font-bold transition-all border border-white/10 cursor-pointer min-h-[40px]"
               >
                 <QrCode className="w-3.5 h-3.5 text-[#ff6b00]" />
-                <span>Studio Email QR Code</span>
+                <span>Studio Email QR</span>
               </button>
             </div>
 
           </div>
 
-          {/* Right Column (7 Cols on LG): Mirrored Form */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-100/60">
+          {/* Right Column (7 Cols on LG): Form */}
+          <div className="lg:col-span-7 bg-[#151e2c] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl text-left">
             
             {submittedRef ? (
               <div className="py-8 text-center space-y-4">
-                <div className="w-14 h-14 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center border border-emerald-200">
+                <div className="w-14 h-14 rounded-full bg-emerald-500/10 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/20">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-black text-slate-900">
+                <h3 className="text-2xl font-black text-white">
                   Message Dispatched to info@rtsoncreations.co.zw!
                 </h3>
-                <p className="text-sm text-slate-600 max-w-md mx-auto">
-                  Thank you, <strong className="text-slate-900">{fullName || 'Valued Client'}</strong>. Reference ID: <span className="font-mono text-[#4d7c0f] font-bold">{submittedRef}</span>. Your message has been routed to our official info email (info@rtsoncreations.co.zw) and recorded for our studio team.
+                <p className="text-sm text-[#657181] max-w-md mx-auto">
+                  Thank you, <strong className="text-white">{fullName || 'Valued Client'}</strong>. Reference ID: <span className="font-mono text-[#ff6b00] font-bold">{submittedRef}</span>. Your brief has been recorded and routed to our studio desk.
                 </p>
                 <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
                   <a
                     href={`mailto:${emailMain}?subject=${encodeURIComponent(`[Inquiry #${submittedRef}] ${inquirySubject} - ${fullName}`)}`}
                     onClick={() => sound.playClick()}
-                    className="px-5 py-2.5 rounded-xl bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider transition-colors shadow-md flex items-center gap-2 min-h-[44px]"
+                    className="px-6 py-2.5 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider transition-colors shadow-md flex items-center gap-2 min-h-[44px]"
                   >
                     <Mail className="w-4 h-4 text-black" />
                     <span>Open in Email App</span>
@@ -383,7 +393,7 @@ END:VCARD`;
                       setSubmittedRef(null);
                       setMessageBody('');
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                    className="px-6 py-2.5 rounded bg-white/5 hover:bg-white/10 text-white font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer border border-white/10"
                   >
                     Send Another Message
                   </button>
@@ -392,77 +402,77 @@ END:VCARD`;
             ) : (
               <form onSubmit={handleSendToInfoEmail} className="space-y-4 sm:space-y-5">
                 
-                {/* Row 1: Your Name & Your Email side by side (Matching sample) */}
+                {/* Row 1: Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-700">Your Name *</label>
+                    <label className="text-xs font-mono font-bold text-[#657181] uppercase">Your Name *</label>
                     <input 
                       type="text" 
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your Name" 
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm outline-none focus:bg-white focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all placeholder:text-slate-400 font-medium"
+                      placeholder="e.g. Tendai Moyo" 
+                      className="w-full px-4 py-3 rounded bg-black/30 border border-white/15 text-white text-sm outline-none focus:border-[#ff6b00] transition-all placeholder:text-[#657181] font-medium"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-700">Your Email *</label>
+                    <label className="text-xs font-mono font-bold text-[#657181] uppercase">Your Email *</label>
                     <input 
                       type="email" 
                       required
                       value={emailAddress}
                       onChange={(e) => setEmailAddress(e.target.value)}
-                      placeholder="Your Email" 
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm outline-none focus:bg-white focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all placeholder:text-slate-400 font-medium"
+                      placeholder="e.g. client@example.com" 
+                      className="w-full px-4 py-3 rounded bg-black/30 border border-white/15 text-white text-sm outline-none focus:border-[#ff6b00] transition-all placeholder:text-[#657181] font-medium"
                     />
                   </div>
                 </div>
 
-                {/* Row 2: Your Subject & Phone/WhatsApp */}
+                {/* Row 2: Subject & Phone/WhatsApp */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-700">Your Subject</label>
+                    <label className="text-xs font-mono font-bold text-[#657181] uppercase">Project Subject</label>
                     <input 
                       type="text" 
                       value={inquirySubject}
                       onChange={(e) => setInquirySubject(e.target.value)}
-                      placeholder="Your Subject" 
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm outline-none focus:bg-white focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all placeholder:text-slate-400 font-medium"
+                      placeholder="e.g. Church Conference Poster" 
+                      className="w-full px-4 py-3 rounded bg-black/30 border border-white/15 text-white text-sm outline-none focus:border-[#ff6b00] transition-all placeholder:text-[#657181] font-medium"
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-slate-700">Your Contact Phone / WhatsApp (Optional)</label>
+                    <label className="text-xs font-mono font-bold text-[#657181] uppercase">Contact Phone / WhatsApp</label>
                     <input 
                       type="tel" 
                       value={phoneNumber}
                       onChange={(e) => setPhoneNumber(e.target.value)}
-                      placeholder="e.g. +263 ... or client number" 
-                      className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm outline-none focus:bg-white focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all placeholder:text-slate-400 font-medium font-mono"
+                      placeholder="e.g. +263 ... or international" 
+                      className="w-full px-4 py-3 rounded bg-black/30 border border-white/15 text-white text-sm outline-none focus:border-[#ff6b00] transition-all placeholder:text-[#657181] font-mono"
                     />
                   </div>
                 </div>
 
-                {/* Row 3: Your Message (textarea matching sample) */}
+                {/* Row 3: Your Message */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700">Your Message *</label>
+                  <label className="text-xs font-mono font-bold text-[#657181] uppercase">Project Brief &amp; Requirements *</label>
                   <textarea 
                     required
                     rows={4}
                     value={messageBody}
                     onChange={(e) => setMessageBody(e.target.value)}
-                    placeholder="Describe your design, website, or branding requirements..." 
-                    className="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-sm outline-none focus:bg-white focus:border-[#84cc16] focus:ring-1 focus:ring-[#84cc16] transition-all placeholder:text-slate-400 font-medium resize-y"
+                    placeholder="Describe your design, deadline, dimensions, or specific requirements..." 
+                    className="w-full px-4 py-3 rounded bg-black/30 border border-white/15 text-white text-sm outline-none focus:border-[#ff6b00] transition-all placeholder:text-[#657181] font-medium resize-y"
                   />
                 </div>
 
-                {/* Submit Button (Routes directly to info@rtsoncreations.co.zw) */}
+                {/* Submit Button */}
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-3">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-[#ff6b00] hover:bg-[#ff7a00] active:scale-98 text-black font-black text-xs uppercase tracking-wider transition-all duration-300 shadow-md shadow-[#ff6b00]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 min-h-[44px]"
+                    className="w-full sm:w-auto px-8 py-3.5 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider transition-all duration-200 shadow-lg shadow-[#ff6b00]/20 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 min-h-[44px]"
                   >
                     <Mail className="w-4 h-4 text-black" />
                     <span>
@@ -475,7 +485,7 @@ END:VCARD`;
                   <a
                     href={`mailto:${emailMain}?subject=${encodeURIComponent(`[Direct Inquiry] ${inquirySubject} - ${fullName || 'Client'}`)}&body=${encodeURIComponent(messageBody || 'Hello Rtson Creations, I would like to inquire about a project.')}`}
                     onClick={() => sound.playClick()}
-                    className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#181c24] hover:bg-[#1e232d] border border-white/10 active:scale-98 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer text-center min-h-[44px]"
+                    className="w-full sm:w-auto px-6 py-3.5 rounded bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer text-center min-h-[44px]"
                   >
                     <Send className="w-3.5 h-3.5 text-[#ff6b00]" />
                     <span>Open Email Client</span>

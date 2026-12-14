@@ -1,34 +1,29 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   ArrowRight, 
-  Phone, 
-  Mail, 
-  MapPin, 
+  Layers, 
+  Printer, 
+  Palette, 
   Sparkles, 
   Clock, 
   CheckCircle2, 
   ExternalLink,
-  Layers,
-  Printer,
-  Palette,
-  Wand2,
-  Briefcase,
-  Play
+  ShieldCheck,
+  Zap,
+  Check,
+  ChevronRight,
+  Eye,
+  MessageSquare
 } from 'lucide-react';
-import { motion } from 'motion/react';
 import { sound } from '../lib/soundFx';
 import { PortfolioItem } from '../types';
-import { StudioVideoModal } from './StudioVideoModal';
 
-// Local high-fidelity assets matching the Figma editorial agency style
-import agencyDesignerFocusImg from '../assets/images/agency_designer_focus_1792749504192.jpg';
-import agencyTeamMeetingImg from '../assets/images/agency_team_meeting_1792749503417.jpg';
-import agencyCreativeCollabImg from '../assets/images/agency_creative_collab_1792749505286.jpg';
-import agencyStudioDeskImg from '../assets/images/agency_studio_desk_1792749505053.jpg';
-import studioTeamCollabImg from '../assets/images/studio_team_collab_1792060940941.jpg';
+// High-fidelity portfolio visual assets
 import realChurchFlyerImg from '../assets/images/real_church_flyer_1787906566871.jpg';
+import realEventFlyerImg from '../assets/images/real_event_flyer_1787906580291.jpg';
 import prepressCmykImg from '../assets/images/prepress_dominance_cmyk_1793786947690.jpg';
 import graphicDesignShowcaseImg from '../assets/images/graphic_design_showcase_1791468112170.jpg';
+import agencyStudioDeskImg from '../assets/images/agency_studio_desk_1792749505053.jpg';
 
 interface HomePageProps {
   onNavigate: (page: 'home' | 'about' | 'products' | 'retouch' | 'contact' | 'order') => void;
@@ -39,668 +34,574 @@ interface HomePageProps {
   portfolioItems?: PortfolioItem[];
 }
 
-// Pixel-faithful signature twin-pill / twin-dot icon from Figma design
-export const FigmaTwinDot: React.FC<{ className?: string }> = ({ className = "w-4 h-4 text-[#ff6b00]" }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <rect x="3" y="5" width="7" height="14" rx="3.5" />
-    <path d="M14 5C17.866 5 21 8.13401 21 12C21 15.866 17.866 19 14 19V5Z" />
-  </svg>
-);
-
-// Signature 8-point asterisk star divider from Figma marquee
-export const FigmaAsterisk: React.FC<{ className?: string }> = ({ className = "w-4 h-4 text-[#ff6b00]" }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-    <line x1="12" y1="2" x2="12" y2="22" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-    <line x1="4.93" y1="19.07" x2="19.07" y2="4.93" />
-  </svg>
-);
-
-// Signature 4-point sparkle star from Figma hero visual
-export const FigmaSparkleStar: React.FC<{ className?: string }> = ({ className = "w-5 h-5 text-[#ff6b00]" }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z" />
-  </svg>
-);
-
-// Scalloped circular "HIRE US • HIRE US •" badge seal from Figma
-export const FigmaHireUsBadge: React.FC<{ size?: number; onClick?: () => void }> = ({ size = 84, onClick }) => (
-  <div 
-    onClick={onClick}
-    className="relative flex items-center justify-center cursor-pointer transition-transform hover:scale-110 active:scale-95 group select-none"
-    style={{ width: size, height: size }}
-    title="Hire R'tson Creations"
-  >
-    {/* Scalloped gear / stamp background */}
-    <div className="absolute inset-0 rounded-full bg-[#141820] border-2 border-dashed border-[#ff6b00] group-hover:border-[#ff8800] transition-colors shadow-xl" />
-    
-    {/* Rotating SVG text around path */}
-    <svg className="w-full h-full animate-[spin_18s_linear_infinite]" viewBox="0 0 100 100">
-      <path 
-        id="hirePath" 
-        d="M 50, 50 m -35, 0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0" 
-        fill="none" 
-      />
-      <text className="text-[9.5px] uppercase tracking-[0.24em] font-black fill-[#ff6b00] group-hover:fill-white transition-colors">
-        <textPath href="#hirePath" startOffset="0%">
-          • HIRE US • HIRE US • HIRE US
-        </textPath>
-      </text>
-    </svg>
-
-    {/* Center arrow circle in Studio Orange */}
-    <div className="absolute w-7 h-7 rounded-full bg-[#ff6b00] text-black flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
-      <ArrowRight className="w-3.5 h-3.5 text-black stroke-[3]" />
-    </div>
-  </div>
-);
-
 export const HomePage: React.FC<HomePageProps> = ({ 
   onNavigate, 
-  onNavigateToOrder 
+  onNavigateToOrder,
+  portfolioItems = []
 }) => {
-  const [isVideoModalOpen, setIsVideoModalOpen] = useState<boolean>(false);
-
-  // Dynamic animated progress values (matching the 3 sliders in Figma About section)
-  const [progressValues, setProgressValues] = useState({
-    growth: 85,
-    creativity: 80,
-    management: 95
-  });
+  const [activeSpotlightIdx, setActiveSpotlightIdx] = useState<number>(0);
 
   const handleStartOrder = (category?: string, title?: string) => {
     sound.playClick();
     if (onNavigateToOrder) {
-      onNavigateToOrder(category || 'church_flyer', title || 'Event Flyer Commission');
+      onNavigateToOrder(category || 'church_flyer', title || 'General Studio Inquiry');
     } else {
       onNavigate('order');
     }
   };
 
+  // 4 curated best projects for the Portfolio Spotlight card
+  const spotlightProjects = [
+    {
+      id: 'gospel-keynote',
+      title: '3D Gospel Summit Poster',
+      category: 'Graphic Design • 3D Print',
+      image: realChurchFlyerImg,
+      badge: '300 DPI CMYK'
+    },
+    {
+      id: 'prepress-cmyk',
+      title: 'Commercial Offset Packaging',
+      category: 'Pre-Press • FOGRA39',
+      image: prepressCmykImg,
+      badge: 'Zero Reprint'
+    },
+    {
+      id: 'corporate-brand',
+      title: 'Executive Brand Identity',
+      category: 'Branding • Identity',
+      image: agencyStudioDeskImg,
+      badge: 'Vector Suite'
+    },
+    {
+      id: 'digital-product',
+      title: 'Web Platform & Product UI',
+      category: 'Digital Products • Web',
+      image: graphicDesignShowcaseImg,
+      badge: 'Interactive'
+    }
+  ];
+
   return (
-    <div className="relative w-full overflow-x-hidden font-sans select-none bg-white text-neutral-900">
+    <div className="relative w-full overflow-x-hidden font-sans select-none bg-[#101722] text-white">
       
       {/* ========================================================================= */}
-      {/* 0. TOP UTILITY BAR (Exact match to top bar in Figma Image 1)               */}
-      {/* Contains phone, email, address, and right-aligned lime/orange social pill  */}
+      {/* 02 | HOME PAGE HERO SECTION (Blueprint Page 3)                            */}
+      {/* Left: Kicker + Headline + Concise copy + CTAs                             */}
+      {/* Right: Featured Visual / Project Image (One strong, real portfolio image) */}
       {/* ========================================================================= */}
-      <div className="w-full bg-[#141820] text-zinc-300 text-xs border-b border-white/5 py-1.5 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          
-          {/* Left studio info (Zero personal contact number or personal email) */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-[11px] sm:text-xs font-medium">
-            <div className="flex items-center gap-1.5 text-zinc-300">
-              <MapPin className="w-3.5 h-3.5 text-[#ff6b00]" />
-              <span>Harare, Zimbabwe • Worldwide Pre-Press Delivery</span>
-            </div>
-
-            <div className="hidden sm:flex items-center gap-1.5 text-zinc-400 font-mono text-[10px]">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Studio Desk Active &bull; Commercial Print Clearance</span>
-            </div>
-          </div>
-
-          {/* Right social media pill badge (In Studio Orange as per color requirement) */}
-          <div className="flex items-center gap-2.5 px-3 py-1 rounded-full bg-[#ff6b00] text-black font-bold text-[10px] shadow-sm">
-            <span className="font-mono text-[9px] uppercase tracking-wider text-black">Studio Social:</span>
-            <a 
-              href="https://facebook.com" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="hover:scale-110 transition-transform font-bold text-black"
-              title="Facebook"
-            >
-              FB
-            </a>
-            <span className="text-black/40">•</span>
-            <a 
-              href="https://instagram.com" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="hover:scale-110 transition-transform font-bold text-black"
-              title="Instagram"
-            >
-              IG
-            </a>
-            <span className="text-black/40">•</span>
-            <a 
-              href="https://twitter.com" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="hover:scale-110 transition-transform font-bold text-black"
-              title="X / Twitter"
-            >
-              X
-            </a>
-            <span className="text-black/40">•</span>
-            <a 
-              href="https://behance.net" 
-              target="_blank" 
-              rel="noreferrer" 
-              className="hover:scale-110 transition-transform font-bold text-black"
-              title="Behance"
-            >
-              BE
-            </a>
-          </div>
-
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 1. HERO SECTION: DIGITAL MARKETING AGENCY LAYOUT (Figma Image 1)          */}
-      {/* Left: Eyebrow + Huge Heading + Dual Buttons                               */}
-      {/* Right: Asymmetric 3-card photo montage + Scalloped seal + 4-point stars   */}
-      {/* ========================================================================= */}
-      <section className="relative w-full bg-white text-neutral-900 py-12 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <section className="relative w-full border-b border-white/10 pt-10 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
         
-        {/* Subtle dot-grid pattern in background (faithful to Figma Image 1) */}
+        {/* Subtle architectural grid pattern */}
         <div 
           className="absolute inset-0 pointer-events-none opacity-[0.035]"
           style={{
-            backgroundImage: 'radial-gradient(#141820 1px, transparent 1px)',
-            backgroundSize: '24px 24px'
+            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
+            backgroundSize: '28px 28px'
           }}
         />
 
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
-          
-          {/* Left Column (5 to 6 cols): Typography and CTAs */}
-          <div className="lg:col-span-6 space-y-6 text-left">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
-            {/* Tag Badge: Twin-dot icon + "Elevate Your Brand With Us" */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-800 text-xs font-bold tracking-wide">
-              <FigmaTwinDot className="w-3.5 h-3.5 text-[#ff6b00]" />
-              <span>Elevate Your Brand With Us</span>
-            </div>
-
-            {/* Huge Headline: "Empowering Your Success with Digital Expertise" */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-neutral-950 tracking-tight leading-[1.08]">
-              Empowering Your <br className="hidden sm:inline" />
-              Success with <br className="hidden sm:inline" />
-              <span className="text-neutral-950">
-                Creative Expertise
-              </span>
-            </h1>
-
-            {/* Editorial Paragraph */}
-            <p className="text-sm sm:text-base text-neutral-600 font-medium leading-relaxed max-w-lg">
-              High-impact graphic design, sculpted 3D gospel event flyers, corporate visual identities, and press-ready pre-press engineering calibrated for print and digital dominance.
-            </p>
-
-            {/* Action Buttons Row */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
-                type="button"
-                onClick={() => handleStartOrder('church_flyer', 'General Studio Inquiry')}
-                className="px-6 sm:px-8 py-3.5 rounded-full bg-[#141820] hover:bg-black text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-lg hover:shadow-xl hover:scale-105 active:scale-95 cursor-pointer group"
-              >
-                <span>Explore More</span>
-                <ArrowRight className="w-4 h-4 text-[#ff6b00] group-hover:translate-x-1 transition-transform" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  onNavigate('products');
-                }}
-                className="px-4 py-3 text-neutral-700 hover:text-black font-bold text-xs uppercase tracking-wider transition-colors underline underline-offset-4 decoration-neutral-300 hover:decoration-black cursor-pointer flex items-center gap-1.5"
-              >
-                <span>View All Services</span>
-              </button>
-            </div>
-
-          </div>
-
-          {/* Right Column (6 cols): Asymmetric 3-Card Montage + Rotating Seal + Stars */}
-          <div className="lg:col-span-6 relative flex items-center justify-center lg:justify-end">
-            
-            {/* The Asymmetric Photo Collage Container */}
-            <div className="relative w-full max-w-[500px] h-[360px] sm:h-[440px]">
+            {/* Left Column (6 to 7 cols): Typography and CTAs */}
+            <div className="lg:col-span-7 space-y-6 text-left">
               
-              {/* Card 1: Top Right Vertical Card with rounded corners */}
-              <div className="absolute top-0 right-0 w-[55%] h-[68%] rounded-[28px] overflow-hidden shadow-2xl border-4 border-white bg-neutral-200 z-10 group">
-                <img 
-                  src={agencyDesignerFocusImg} 
-                  alt="Creative Design Lead" 
-                  className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+              {/* Kicker: CREATIVE STUDIO • HARARE, ZIMBABWE */}
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+                <span>CREATIVE STUDIO</span>
+                <span className="text-[#657181]">•</span>
+                <span>HARARE, ZIMBABWE</span>
               </div>
 
-              {/* Card 2: Left Middle Staggered Card */}
-              <div className="absolute top-[22%] left-0 w-[50%] h-[56%] rounded-[24px] overflow-hidden shadow-xl border-4 border-white bg-neutral-300 z-20 group">
-                <img 
-                  src={agencyTeamMeetingImg} 
-                  alt="Team Brainstorming Session" 
-                  className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
+              {/* Main Headline from Blueprint Page 3 */}
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight leading-[1.06]">
+                Design that makes your brand impossible to ignore.
+              </h1>
+
+              {/* Concise editorial copy letting the work lead */}
+              <p className="text-sm sm:text-base text-[#657181] leading-relaxed max-w-xl font-normal">
+                High-impact graphic design, sculpted 3D church event posters, corporate visual identities, custom websites, and pre-press print engineering calibrated for digital authority and physical print dominance.
+              </p>
+
+              {/* Action Buttons Row */}
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleStartOrder('church_flyer', 'General Studio Inquiry')}
+                  className="px-6 sm:px-8 py-3.5 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-[#ff6b00]/20 hover:scale-[1.02] active:scale-95 cursor-pointer"
+                >
+                  <span>START A PROJECT</span>
+                  <span className="text-black font-black text-[10px]">■</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onNavigate('products');
+                  }}
+                  className="px-6 py-3.5 rounded bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
+                >
+                  <span>EXPLORE SERVICES</span>
+                  <ArrowRight className="w-4 h-4 text-[#ff6b00]" />
+                </button>
               </div>
 
-              {/* Card 3: Bottom Right Landscape Card */}
-              <div className="absolute bottom-0 right-[8%] w-[58%] h-[38%] rounded-[24px] overflow-hidden shadow-xl border-4 border-white bg-neutral-200 z-30 group">
-                <img 
-                  src={agencyStudioDeskImg} 
-                  alt="Studio Digital Pre-Press Desk" 
-                  className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500" 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-60" />
-              </div>
-
-              {/* Overlapping Rotating "HIRE US" Scalloped Badge (Placed exactly like in Figma) */}
-              <div className="absolute top-[48%] left-[36%] z-40 -translate-x-1/2 -translate-y-1/2">
-                <FigmaHireUsBadge 
-                  size={88} 
-                  onClick={() => handleStartOrder('church_flyer', 'Direct Hire via Studio Badge')} 
-                />
-              </div>
-
-              {/* 4-Point Sparkle Star Accents (Placed like in Figma Image 1) */}
-              <div className="absolute -top-3 right-[45%] text-[#ff6b00] animate-pulse z-40">
-                <FigmaSparkleStar className="w-6 h-6 text-[#ff6b00]" />
-              </div>
-              <div className="absolute bottom-6 right-0 text-[#ff6b00] z-40">
-                <FigmaSparkleStar className="w-8 h-8 text-[#ff6b00]" />
+              {/* Quick Trust Badges in quiet text */}
+              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-[#657181] font-mono">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00]" />
+                  <span>300 DPI FOGRA39 CMYK</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span>&lt;24–48h Turnaround</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
+                  <span>Direct WhatsApp Review</span>
+                </div>
               </div>
 
             </div>
 
+            {/* Right Column (5 cols): FEATURED VISUAL / PROJECT IMAGE */}
+            <div className="lg:col-span-5 relative flex items-center justify-center">
+              <div className="relative w-full max-w-[460px] rounded-2xl overflow-hidden border border-white/15 bg-[#151e2c] shadow-2xl group">
+                
+                {/* Visual Label Top Bar */}
+                <div className="px-4 py-2.5 bg-[#101722]/90 border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-[#657181]">
+                  <span className="text-white font-bold tracking-wider uppercase text-[10px]">
+                    FEATURED PROJECT
+                  </span>
+                  <span className="text-[#ff6b00] font-bold">PRE-PRESS ARTWORK</span>
+                </div>
+
+                {/* Hero Showcase Image */}
+                <div className="relative aspect-[4/5] overflow-hidden bg-black/40">
+                  <img 
+                    src={realChurchFlyerImg} 
+                    alt="Featured Studio Project Artwork" 
+                    className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101722] via-transparent to-transparent opacity-80" />
+                  
+                  {/* Floating Overlay Info */}
+                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#101722]/90 border border-white/15 backdrop-blur-md">
+                    <div className="text-[10px] font-mono text-[#ff6b00] uppercase tracking-wider font-bold">
+                      Gospel Keynote Summit
+                    </div>
+                    <div className="text-sm font-black text-white">
+                      Sculpted 3D Metallic Gold Typography
+                    </div>
+                    <div className="mt-2 flex items-center justify-between text-[11px] text-[#657181]">
+                      <span>300 DPI Pre-Press Ready</span>
+                      <button 
+                        onClick={() => handleStartOrder('church_flyer', 'Gospel Keynote Summit Style')}
+                        className="text-[#ff6b00] hover:text-white font-bold flex items-center gap-1 cursor-pointer"
+                      >
+                        <span>Commission Style</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
           </div>
-
         </div>
-
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. MARQUEE TICKER BANNER (Exact match to Dark Ribbon in Figma Image 1)     */}
-      {/* Dark charcoal background with bright 8-point asterisk star icons          */}
+      {/* 3-CARD SPOTLIGHT ROW (Blueprint Page 3)                                    */}
+      {/* 1. Portfolio spotlight: Show 3–4 best projects with image, category, title */}
+      {/* 2. Services snapshot: Graphic design, websites & web apps, branding, etc.  */}
+      {/* 3. Proof & trust: Short testimonials, turnaround promise, standards        */}
       {/* ========================================================================= */}
-      <div className="w-full bg-[#141820] text-white py-3.5 border-y border-white/10 overflow-hidden relative select-none">
-        <div className="flex items-center whitespace-nowrap animate-[marquee_25s_linear_infinite]">
-          {[
-            'Content Marketing',
-            '3D Church & Gospel Flyers',
-            'Commercial Pre-Press Printing',
-            'Brand Identity Systems',
-            'High-End Portrait Retouching',
-            'Social Media Creative Suite',
-            'Event Posters & Summit Banners',
-            'Packaging & Merchandise Design'
-          ].map((item, idx) => (
-            <div key={idx} className="flex items-center gap-6 sm:gap-8 mx-4 sm:mx-6 shrink-0">
-              <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-white">
-                {item}
-              </span>
-              <FigmaAsterisk className="w-4 h-4 text-[#ff6b00] shrink-0" />
-            </div>
-          ))}
-          
-          {/* Duplicate set for endless loop */}
-          {[
-            'Content Marketing',
-            '3D Church & Gospel Flyers',
-            'Commercial Pre-Press Printing',
-            'Brand Identity Systems',
-            'High-End Portrait Retouching',
-            'Social Media Creative Suite',
-            'Event Posters & Summit Banners',
-            'Packaging & Merchandise Design'
-          ].map((item, idx) => (
-            <div key={`dup-${idx}`} className="flex items-center gap-6 sm:gap-8 mx-4 sm:mx-6 shrink-0">
-              <span className="text-xs sm:text-sm font-black uppercase tracking-wider text-white">
-                {item}
-              </span>
-              <FigmaAsterisk className="w-4 h-4 text-[#ff6b00] shrink-0" />
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* 3. ABOUT SECTION (Exact match to Fold 2 in Figma Image 1)                  */}
-      {/* Centered Eyebrow + Heading + 2-Column with Stacked Photos & Progress Bars  */}
-      {/* ========================================================================= */}
-      <section className="relative w-full bg-white text-neutral-900 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-b border-neutral-200">
-        <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
-          
-          {/* Centered Section Header */}
-          <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 border border-neutral-200 text-neutral-800 text-xs font-bold tracking-wide">
-              <FigmaTwinDot className="w-3.5 h-3.5 text-[#ff6b00]" />
-              <span>About Us</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black text-neutral-950 tracking-tight leading-tight">
-              Behind The Craft: <br className="hidden sm:inline" />
-              Engineered For Dominance
-            </h2>
-          </div>
-
-          {/* 2-Column Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <section className="relative w-full py-16 sm:py-20 border-b border-white/10 bg-[#101722]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
             
-            {/* Left Column (6 cols): Stacked photo cards with scalloped badge & geometric arch */}
-            <div className="lg:col-span-6 relative flex flex-col items-center">
-              
-              <div className="relative w-full max-w-[460px] space-y-4">
-                
-                {/* Top Landscape Photo Card */}
-                <div className="w-full h-48 sm:h-56 rounded-[24px] overflow-hidden shadow-lg border-2 border-neutral-100 group">
-                  <img 
-                    src={agencyCreativeCollabImg} 
-                    alt="Creative Direction Team" 
-                    className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500" 
-                  />
+            {/* Card 1: Portfolio Spotlight */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 flex flex-col justify-between space-y-6 shadow-xl hover:border-white/20 transition-all text-left">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#ff6b00]" />
+                    <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
+                      Portfolio Spotlight
+                    </h2>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#657181]">01 / 03</span>
                 </div>
 
-                {/* Bottom Landscape Photo Card */}
-                <div className="w-full h-48 sm:h-56 rounded-[24px] overflow-hidden shadow-lg border-2 border-neutral-100 group">
-                  <img 
-                    src={studioTeamCollabImg} 
-                    alt="Brighton and Design Team" 
-                    className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500" 
-                  />
-                </div>
+                <p className="text-xs text-[#657181] leading-relaxed">
+                  A curated preview of our strongest recent client commissions across print and digital media.
+                </p>
 
-                {/* Overlapping Badge and Arch geometry (Matching Figma Fold 2) */}
-                <div className="absolute top-[48%] right-0 sm:-right-8 -translate-y-1/2 z-20">
-                  <FigmaHireUsBadge 
-                    size={72} 
-                    onClick={() => handleStartOrder('simple_flyer', 'About Section Direct Hire')} 
-                  />
+                {/* 4 Mini Thumbnails with Active Selector */}
+                <div className="space-y-2.5 pt-1">
+                  {spotlightProjects.map((proj, idx) => {
+                    const isSelected = activeSpotlightIdx === idx;
+                    return (
+                      <div 
+                        key={proj.id}
+                        onClick={() => {
+                          sound.playClick();
+                          setActiveSpotlightIdx(idx);
+                        }}
+                        className={`p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-3 ${
+                          isSelected 
+                            ? 'bg-white/10 border-[#ff6b00]' 
+                            : 'bg-black/20 border-white/5 hover:border-white/15'
+                        }`}
+                      >
+                        <img 
+                          src={proj.image} 
+                          alt={proj.title} 
+                          className="w-12 h-12 rounded object-cover shrink-0" 
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-bold text-white truncate">
+                            {proj.title}
+                          </div>
+                          <div className="text-[10px] text-[#657181] truncate">
+                            {proj.category}
+                          </div>
+                        </div>
+                        <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-white/5 text-[#ff6b00] shrink-0">
+                          {proj.badge}
+                        </span>
+                      </div>
+                    );
+                  })}
                 </div>
-
-                {/* Geometric concentric arch outline (Figma decoration) */}
-                <div className="hidden sm:block absolute top-[36%] -right-16 -translate-y-1/2 pointer-events-none opacity-40">
-                  <svg className="w-20 h-20 text-neutral-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M 10 90 A 40 40 0 0 1 90 90" />
-                    <path d="M 25 90 A 25 25 0 0 1 75 90" />
-                    <path d="M 40 90 A 10 10 0 0 1 60 90" />
-                    <line x1="10" y1="90" x2="90" y2="90" stroke="currentColor" strokeWidth="2" />
-                  </svg>
-                </div>
-
               </div>
 
+              <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+                <span className="text-[11px] text-[#657181]">Explore complete gallery</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onNavigate('products');
+                  }}
+                  className="text-xs font-bold text-[#ff6b00] hover:text-white flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>View All Work</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
             </div>
 
-            {/* Right Column (6 cols): Description & 3 Interactive Progress Sliders */}
-            <div className="lg:col-span-6 space-y-6 text-left">
-              
-              <p className="text-sm sm:text-base text-neutral-600 font-medium leading-relaxed">
-                At R'tson Creations, directed by Brighton, we combine uncompromising pre-press discipline with world-class graphic artistry. Every flyer, logo, and brand asset is engineered to convert viewers into loyal attendees, customers, and advocates.
-              </p>
-
-              {/* 3 Progress Bars (Exact match to sliders in Figma Image 1) */}
-              <div className="space-y-5 pt-2">
-                
-                {/* 1. Marketing & Business Growth */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-neutral-900">
-                    <span>Marketing &amp; Business Growth</span>
-                    <span className="font-mono text-neutral-800">{progressValues.growth}%</span>
+            {/* Card 2: Services Snapshot */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 flex flex-col justify-between space-y-6 shadow-xl hover:border-white/20 transition-all text-left">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#ff6b00]" />
+                    <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
+                      Services Snapshot
+                    </h2>
                   </div>
-                  <div className="relative w-full h-2 rounded-full bg-neutral-200 overflow-visible">
-                    <div 
-                      className="h-full rounded-full bg-[#141820] relative"
-                      style={{ width: `${progressValues.growth}%` }}
-                    >
-                      {/* Knob with vibrant accent border (like Figma slider) */}
-                      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#ff6b00] border-2 border-white shadow-md" />
+                  <span className="text-[10px] font-mono text-[#657181]">02 / 03</span>
+                </div>
+
+                <p className="text-xs text-[#657181] leading-relaxed">
+                  Full-spectrum creative engineering across graphic design, software, and brand development.
+                </p>
+
+                {/* 4 Core Disciplines */}
+                <div className="space-y-3 pt-1">
+                  
+                  {/* Discipline 1 */}
+                  <div className="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+                    <div className="flex items-center justify-between text-xs font-bold text-white">
+                      <div className="flex items-center gap-2">
+                        <Palette className="w-3.5 h-3.5 text-[#ff6b00]" />
+                        <span>Graphic Design</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#657181]">Print &amp; Digital</span>
                     </div>
+                    <p className="text-[11px] text-[#657181]">
+                      Flyers, posters, brochures, event banners, and social media artwork.
+                    </p>
+                  </div>
+
+                  {/* Discipline 2 */}
+                  <div className="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+                    <div className="flex items-center justify-between text-xs font-bold text-white">
+                      <div className="flex items-center gap-2">
+                        <Layers className="w-3.5 h-3.5 text-[#ff6b00]" />
+                        <span>Websites &amp; Web Apps</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#657181]">Full-Stack</span>
+                    </div>
+                    <p className="text-[11px] text-[#657181]">
+                      High-converting corporate websites, custom web apps, and mobile UI/UX.
+                    </p>
+                  </div>
+
+                  {/* Discipline 3 */}
+                  <div className="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+                    <div className="flex items-center justify-between text-xs font-bold text-white">
+                      <div className="flex items-center gap-2">
+                        <ShieldCheck className="w-3.5 h-3.5 text-[#ff6b00]" />
+                        <span>Brand Identity</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#657181]">Strategy</span>
+                    </div>
+                    <p className="text-[11px] text-[#657181]">
+                      Vector logos, brand manuals, and comprehensive corporate collateral.
+                    </p>
+                  </div>
+
+                  {/* Discipline 4 */}
+                  <div className="p-3 rounded-xl bg-black/20 border border-white/5 space-y-1">
+                    <div className="flex items-center justify-between text-xs font-bold text-white">
+                      <div className="flex items-center gap-2">
+                        <Printer className="w-3.5 h-3.5 text-[#ff6b00]" />
+                        <span>Video &amp; Pre-Press</span>
+                      </div>
+                      <span className="text-[10px] font-mono text-[#657181]">300 DPI</span>
+                    </div>
+                    <p className="text-[11px] text-[#657181]">
+                      FOGRA39 commercial CMYK offset separations and promotional video assets.
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+                <span className="text-[11px] text-[#657181]">Full pricing &amp; deliverables</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onNavigate('products');
+                  }}
+                  className="text-xs font-bold text-[#ff6b00] hover:text-white flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span>Explore Catalog</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+
+            {/* Card 3: Proof & Trust */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 flex flex-col justify-between space-y-6 shadow-xl hover:border-white/20 transition-all text-left">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-[#ff6b00]" />
+                    <h2 className="text-xs font-mono font-bold uppercase tracking-wider text-white">
+                      Proof &amp; Trust
+                    </h2>
+                  </div>
+                  <span className="text-[10px] font-mono text-[#657181]">03 / 03</span>
+                </div>
+
+                <p className="text-xs text-[#657181] leading-relaxed">
+                  Real client satisfaction, turnaround guarantees, and uncompromised production rigor.
+                </p>
+
+                {/* Key Metrics / Guarantees */}
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <div className="p-3 rounded-xl bg-black/20 border border-white/5 text-left">
+                    <div className="text-xl font-black text-white">&lt;24h</div>
+                    <div className="text-[10px] font-mono text-[#657181] uppercase">Express Turnaround</div>
+                  </div>
+                  <div className="p-3 rounded-xl bg-black/20 border border-white/5 text-left">
+                    <div className="text-xl font-black text-[#ff6b00]">100%</div>
+                    <div className="text-[10px] font-mono text-[#657181] uppercase">Print Ready Rate</div>
                   </div>
                 </div>
 
-                {/* 2. Creativity & Innovation */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-neutral-900">
-                    <span>Creativity &amp; Innovation</span>
-                    <span className="font-mono text-neutral-800">{progressValues.creativity}%</span>
-                  </div>
-                  <div className="relative w-full h-2 rounded-full bg-neutral-200 overflow-visible">
-                    <div 
-                      className="h-full rounded-full bg-[#141820] relative"
-                      style={{ width: `${progressValues.creativity}%` }}
-                    >
-                      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#ff6b00] border-2 border-white shadow-md" />
-                    </div>
+                {/* Testimonial Quote */}
+                <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                  <p className="text-xs text-white/90 italic leading-relaxed">
+                    "R'tson delivered our international conference artwork with sculpted 3D gold typography and flawless print registration. Zero reprints, pure excellence."
+                  </p>
+                  <div className="flex items-center justify-between text-[11px] pt-1 border-t border-white/5">
+                    <span className="font-bold text-white">Apostle J. Makoni</span>
+                    <span className="text-[#657181] text-[10px]">Gospel Keynote Summit</span>
                   </div>
                 </div>
 
-                {/* 3. Business & Financial Management */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-bold text-neutral-900">
-                    <span>Business &amp; Financial Management</span>
-                    <span className="font-mono text-neutral-800">{progressValues.management}%</span>
+                {/* Trust standards */}
+                <div className="space-y-1.5 text-xs text-[#657181]">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>FOGRA39 Commercial Print Certification</span>
                   </div>
-                  <div className="relative w-full h-2 rounded-full bg-neutral-200 overflow-visible">
-                    <div 
-                      className="h-full rounded-full bg-[#141820] relative"
-                      style={{ width: `${progressValues.management}%` }}
-                    >
-                      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#ff6b00] border-2 border-white shadow-md" />
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>Direct WhatsApp Studio Desk Proofing</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                    <span>High-Resolution Source Files (PSD, PDF, SVG)</span>
                   </div>
                 </div>
 
               </div>
 
-              {/* CTA Button: About Us → */}
-              <div className="pt-3">
+              <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+                <span className="text-[11px] text-[#657181]">Our studio standards</span>
                 <button
                   type="button"
                   onClick={() => {
                     sound.playClick();
                     onNavigate('about');
                   }}
-                  className="px-7 py-3.5 rounded-full bg-[#141820] hover:bg-black text-white font-bold text-xs uppercase tracking-wider flex items-center gap-2.5 transition-all shadow-md hover:scale-105 active:scale-95 cursor-pointer"
+                  className="text-xs font-bold text-[#ff6b00] hover:text-white flex items-center gap-1.5 cursor-pointer"
                 >
-                  <span>About Us</span>
-                  <ArrowRight className="w-4 h-4 text-[#ff6b00]" />
+                  <span>Learn More</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
-
             </div>
 
           </div>
-
-          {/* Bottom Stats Row: 4 metrics with TwinDot icons & vertical dividers (Figma Image 1) */}
-          <div className="pt-8 border-t border-neutral-200 grid grid-cols-2 md:grid-cols-4 gap-6 items-center">
-            
-            {/* Stat 1 */}
-            <div className="flex items-center justify-center gap-3">
-              <div className="text-left">
-                <div className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">3k+</div>
-                <div className="text-xs text-neutral-500 font-semibold">Successful Projects</div>
-              </div>
-              <FigmaTwinDot className="hidden md:block w-4 h-4 text-[#ff6b00] ml-auto shrink-0" />
-            </div>
-
-            {/* Stat 2 */}
-            <div className="flex items-center justify-center gap-3">
-              <div className="text-left">
-                <div className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">200+</div>
-                <div className="text-xs text-neutral-500 font-semibold">Expert Team &bull; Clients</div>
-              </div>
-              <FigmaTwinDot className="hidden md:block w-4 h-4 text-[#ff6b00] ml-auto shrink-0" />
-            </div>
-
-            {/* Stat 3 */}
-            <div className="flex items-center justify-center gap-3">
-              <div className="text-left">
-                <div className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">350+</div>
-                <div className="text-xs text-neutral-500 font-semibold">Happy Customers</div>
-              </div>
-              <FigmaTwinDot className="hidden md:block w-4 h-4 text-[#ff6b00] ml-auto shrink-0" />
-            </div>
-
-            {/* Stat 4 */}
-            <div className="flex items-center justify-center gap-3">
-              <div className="text-left">
-                <div className="text-2xl sm:text-4xl font-black text-neutral-950 tracking-tight">16+</div>
-                <div className="text-xs text-neutral-500 font-semibold">Years of Experience</div>
-              </div>
-            </div>
-
-          </div>
-
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. OUR SERVICES SECTION (Exact match to Fold 3 in Figma Image 1)           */}
-      {/* Deep slate container with diagonal lines + 3 Cards (Middle is featured)   */}
+      {/* HOW IT WORKS SECTION (Blueprint Page 3)                                    */}
+      {/* 01 Brief → 02 Design → 03 Review → 04 Final delivery                       */}
+      {/* Explain the process in four simple steps                                  */}
       {/* ========================================================================= */}
-      <section className="relative w-full bg-[#141820] text-white py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        
-        {/* Diagonal stripe watermark texture (faithful to Figma Image 1) */}
-        <div 
-          className="absolute inset-0 pointer-events-none opacity-[0.035]"
-          style={{
-            backgroundImage: 'repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 0, transparent 16px)'
-          }}
-        />
-
-        <div className="max-w-7xl mx-auto space-y-12 relative z-10">
+      <section className="relative w-full py-16 sm:py-24 border-b border-white/10 bg-[#101722]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-12 text-left">
           
-          {/* Header Row */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-white/10 text-left">
-            <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-zinc-200 text-xs font-bold tracking-wide">
-                <FigmaTwinDot className="w-3.5 h-3.5 text-[#ff6b00]" />
-                <span>Our Services</span>
-              </div>
-
-              <h2 className="text-2xl sm:text-4xl lg:text-[44px] font-black text-white tracking-tight leading-tight">
-                Boost Your Brand <br className="hidden sm:inline" />
-                with Our Expertise
-              </h2>
+          {/* Section Header */}
+          <div className="space-y-3 max-w-xl">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+              <span>HOW IT WORKS</span>
             </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                onNavigate('products');
-              }}
-              className="px-6 py-3 rounded-full bg-white hover:bg-neutral-100 text-neutral-900 font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg hover:scale-105 active:scale-95 cursor-pointer shrink-0 self-start md:self-auto"
-            >
-              <span>View All Services</span>
-              <ArrowRight className="w-3.5 h-3.5 text-black" />
-            </button>
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              Four steps from concept to final delivery.
+            </h2>
+            <p className="text-xs sm:text-sm text-[#657181]">
+              A transparent, battle-tested creative workflow engineered for speed, accuracy, and zero costly reprints.
+            </p>
           </div>
 
-          {/* 3-Column Services Card Grid (Card 2 is the vibrant featured card from Figma!) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+          {/* 4-Step Process Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             
-            {/* Card 1: Social Media Marketing */}
-            <div className="rounded-[28px] bg-[#1a202c] border border-white/10 p-5 flex flex-col justify-between space-y-5 shadow-xl hover:border-white/20 transition-all text-left group">
-              <div className="space-y-4">
-                <div className="w-full h-44 rounded-2xl overflow-hidden bg-neutral-800">
-                  <img 
-                    src={graphicDesignShowcaseImg} 
-                    alt="Social Media and Flyer Showcase" 
-                    className="w-full h-full object-cover grayscale contrast-115 group-hover:grayscale-0 transition-all duration-500" 
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-black text-white group-hover:text-[#ff6b00] transition-colors">
-                    Social Media &amp; Posters
-                  </h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                    Conversion-driven event promotions, square Instagram feeds, story layouts, and promotional flyers engineered for viral attendance.
-                  </p>
-                </div>
+            {/* Step 01 */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 hover:border-[#ff6b00]/50 transition-all group">
+              <div className="flex items-center justify-between">
+                <span className="text-2xl font-black font-mono text-[#ff6b00]">01</span>
+                <span className="text-[10px] font-mono text-[#657181] uppercase">Step One</span>
               </div>
-
-              <button
-                type="button"
-                onClick={() => handleStartOrder('simple_flyer', 'Social Media & Event Posters')}
-                className="text-xs font-bold text-[#ff6b00] hover:text-white flex items-center gap-1.5 cursor-pointer pt-2"
-              >
-                <span>Learn more</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </button>
+              <h3 className="text-base font-bold text-white group-hover:text-[#ff6b00] transition-colors">
+                Brief &amp; Scope
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Submit your project specifications, target audience, brand assets, and reference designs via our streamlined order desk or direct WhatsApp.
+              </p>
             </div>
 
-            {/* Card 2: FEATURED HERO CARD (Vibrant Studio Orange matching the Lime Card in Figma) */}
-            <div className="rounded-[28px] bg-[#ff6b00] text-black p-6 flex flex-col justify-between space-y-5 shadow-2xl transition-all text-left transform md:-translate-y-2 hover:scale-[1.02] duration-300">
-              <div className="space-y-3">
-                <h3 className="text-xl font-black text-black tracking-tight">
-                  3D Church &amp; Event Art
-                </h3>
-                <p className="text-xs text-black/85 leading-relaxed font-semibold">
-                  Sculpted 3D metallic gold typography, volumetric lighting effects, and non-destructive guest minister portrait cutouts designed for Sunday services, revivals, and international summits.
-                </p>
-
-                <button
-                  type="button"
-                  onClick={() => handleStartOrder('church_flyer', '3D Church & Event Art')}
-                  className="text-xs font-black text-black hover:underline flex items-center gap-1.5 cursor-pointer pt-1"
-                >
-                  <span>Learn more</span>
-                  <ArrowRight className="w-3.5 h-3.5 stroke-[3]" />
-                </button>
+            {/* Step 02 */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 hover:border-[#ff6b00]/50 transition-all group">
+              <div className="flex items-center justify-between">
+                <span className="text-2xl font-black font-mono text-[#ff6b00]">02</span>
+                <span className="text-[10px] font-mono text-[#657181] uppercase">Step Two</span>
               </div>
-
-              {/* Bottom Photo Inside Featured Card (Exact match to Figma Image 1 Card 2) */}
-              <div className="w-full h-40 rounded-2xl overflow-hidden bg-black/10 border-2 border-black/10 shadow-inner">
-                <img 
-                  src={realChurchFlyerImg} 
-                  alt="3D Church Flyer Production" 
-                  className="w-full h-full object-cover contrast-105" 
-                />
-              </div>
+              <h3 className="text-base font-bold text-white group-hover:text-[#ff6b00] transition-colors">
+                Creative Design
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                We craft bespoke visual concepts featuring sculpted 3D typography, volumetric studio lighting, and pore-retained portrait retouching.
+              </p>
             </div>
 
-            {/* Card 3: Commercial Pre-Press & Print */}
-            <div className="rounded-[28px] bg-[#1a202c] border border-white/10 p-5 flex flex-col justify-between space-y-5 shadow-xl hover:border-white/20 transition-all text-left group">
-              <div className="space-y-4">
-                <div className="w-full h-44 rounded-2xl overflow-hidden bg-neutral-800">
-                  <img 
-                    src={prepressCmykImg} 
-                    alt="Pre-press CMYK Color Separation" 
-                    className="w-full h-full object-cover grayscale contrast-115 group-hover:grayscale-0 transition-all duration-500" 
-                  />
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-lg font-black text-white group-hover:text-[#ff6b00] transition-colors">
-                    Commercial Pre-Press
-                  </h3>
-                  <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                    FOGRA39 commercial offset press compliance, 300 DPI high-resolution CMYK color separation, bleed margins, and zero-defect print output.
-                  </p>
-                </div>
+            {/* Step 03 */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 hover:border-[#ff6b00]/50 transition-all group">
+              <div className="flex items-center justify-between">
+                <span className="text-2xl font-black font-mono text-[#ff6b00]">03</span>
+                <span className="text-[10px] font-mono text-[#657181] uppercase">Step Three</span>
               </div>
+              <h3 className="text-base font-bold text-white group-hover:text-[#ff6b00] transition-colors">
+                Review &amp; Refine
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Review high-res proofs on our live proofing portal. Request adjustments with rapid turnarounds until every millimeter is perfect.
+              </p>
+            </div>
 
-              <button
-                type="button"
-                onClick={() => handleStartOrder('brochure', 'Commercial Pre-Press & Print')}
-                className="text-xs font-bold text-[#ff6b00] hover:text-white flex items-center gap-1.5 cursor-pointer pt-2"
-              >
-                <span>Learn more</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-              </button>
+            {/* Step 04 */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 hover:border-[#ff6b00]/50 transition-all group">
+              <div className="flex items-center justify-between">
+                <span className="text-2xl font-black font-mono text-[#ff6b00]">04</span>
+                <span className="text-[10px] font-mono text-[#657181] uppercase">Step Four</span>
+              </div>
+              <h3 className="text-base font-bold text-white group-hover:text-[#ff6b00] transition-colors">
+                Final Delivery
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Receive 300 DPI CMYK pre-press print files, full vector assets, layered source files, and web-optimized digital deliverables ready for action.
+              </p>
             </div>
 
           </div>
 
         </div>
-
       </section>
 
-      {/* Video Modal for Studio Showcase */}
-      {isVideoModalOpen && (
-        <StudioVideoModal 
-          isOpen={isVideoModalOpen} 
-          onClose={() => setIsVideoModalOpen(false)} 
-        />
-      )}
+      {/* ========================================================================= */}
+      {/* FINAL CALL TO ACTION (Blueprint Page 3)                                    */}
+      {/* "Have a project in mind? Start a project or request a quotation.           */}
+      {/* Keep the action prominent and consistent."                                 */}
+      {/* ========================================================================= */}
+      <section className="relative w-full py-16 sm:py-20 bg-[#151e2c]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="rounded-2xl bg-[#101722] border border-white/15 p-8 sm:p-12 text-left flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-2xl">
+            
+            <div className="space-y-3 max-w-xl">
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+                <span>READY TO COLLABORATE</span>
+              </div>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                Have a project in mind? Start a project or request a quotation.
+              </h2>
+              <p className="text-xs sm:text-sm text-[#657181] leading-relaxed">
+                Whether you need a flagship church event poster, corporate web platform, or full brand identity, our studio desk is ready to execute.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
+              <button
+                type="button"
+                onClick={() => handleStartOrder('church_flyer', 'Final CTA Start Project')}
+                className="px-6 sm:px-8 py-3.5 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#ff6b00]/25 cursor-pointer hover:scale-[1.02] active:scale-95"
+              >
+                <span>START A PROJECT</span>
+                <span className="text-black font-black text-[10px]">■</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  onNavigate('contact');
+                }}
+                className="px-6 sm:px-8 py-3.5 rounded bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
+              >
+                <span>REQUEST A QUOTE</span>
+                <ArrowRight className="w-4 h-4 text-[#ff6b00]" />
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
 
     </div>
   );

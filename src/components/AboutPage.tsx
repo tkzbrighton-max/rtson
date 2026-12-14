@@ -2,10 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
   ArrowRight, 
-  ArrowLeft,
-  Play, 
-  Pause,
-  MapPin,
+  MapPin, 
   Sparkles, 
   ShieldCheck, 
   Flame, 
@@ -13,17 +10,17 @@ import {
   Compass, 
   Layers, 
   Printer, 
-  Clock,
-  Menu,
-  Globe,
+  Clock, 
+  CheckCircle2,
+  Users,
   Briefcase,
-  Laptop,
-  CheckCircle2
+  Play,
+  Award
 } from 'lucide-react';
 import { sound } from '../lib/soundFx';
 import { StudioVideoModal } from './StudioVideoModal';
 
-// High-resolution photographic landscape assets (Clean, zero baked-in text)
+// Photographic landscape assets for the 5 capability arenas
 import africaSavannahImg from '../assets/images/africa_savannah_hero_1796213894083.jpg';
 import victoriaFallsImg from '../assets/images/victoria_falls_hero_1796213917089.jpg';
 import kilimanjaroSunsetImg from '../assets/images/kilimanjaro_sunset_hero_1796213957374.jpg';
@@ -49,7 +46,7 @@ interface DocumentarySlide {
   accentColor: string;
 }
 
-// 5 Arenas where R'tson Creations Digital Talent Empowers Clients & Solves Problems
+// 5 Arenas where R'tson Creations Digital Talent Empowers Clients (Blueprint Page 5)
 const DOCUMENTARY_SLIDES: DocumentarySlide[] = [
   {
     id: 'enterprise',
@@ -127,7 +124,6 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
   const activeSlide = DOCUMENTARY_SLIDES[activeSlideIndex];
   const slideDurationMs = 7000;
 
-  // Smooth automatic cycle with progress countdown bar
   useEffect(() => {
     if (!isAutoPlaying) {
       setProgress(0);
@@ -148,494 +144,403 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     return () => clearInterval(interval);
   }, [isAutoPlaying, activeSlideIndex]);
 
-  const handleNextSlide = () => {
-    sound.playClick();
-    setProgress(0);
-    setActiveSlideIndex((prev) => (prev + 1) % DOCUMENTARY_SLIDES.length);
-  };
-
-  const handlePrevSlide = () => {
-    sound.playClick();
-    setProgress(0);
-    setActiveSlideIndex((prev) => (prev - 1 + DOCUMENTARY_SLIDES.length) % DOCUMENTARY_SLIDES.length);
-  };
-
   const handleSelectSlide = (idx: number) => {
     sound.playClick();
     setProgress(0);
     setActiveSlideIndex(idx);
   };
 
-  // Calculate pin offset position in percentage (0% to 100%) along the track
   const pinPercentage = (activeSlideIndex / (DOCUMENTARY_SLIDES.length - 1)) * 100;
 
   return (
-    <div className="relative w-full overflow-x-hidden font-sans select-none bg-neutral-950 text-white">
+    <div className="relative w-full overflow-x-hidden font-sans select-none bg-[#101722] text-white">
       
       {/* ========================================================================= */}
-      {/* 1. CINEMATIC DIGITAL TALENT HERO                                          */}
-      {/* Dynamic backgrounds with monumental sector titles and live sliding pin    */}
+      {/* 04 | ABOUT STUDIO HERO BANNER (Blueprint Page 5)                          */}
+      {/* Kicker: ABOUT R'TSON CREATIONS                                            */}
+      {/* Headline: Creative thinking. Precise execution. Digital experiences...    */}
+      {/* Right: Featured Visual / Project Image                                    */}
       {/* ========================================================================= */}
-      <section className="relative w-full min-h-[94vh] sm:min-h-screen flex flex-col justify-between p-4 sm:p-8 lg:p-12 overflow-hidden select-none">
-        
-        {/* Dynamic Background Images with Smooth Cross-Fade */}
-        <div className="absolute inset-0 z-0 overflow-hidden bg-black">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeSlide.id}
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0"
-            >
-              <img 
-                src={activeSlide.image} 
-                alt={activeSlide.label} 
-                className="w-full h-full object-cover object-center filter brightness-95 contrast-110" 
-              />
-              
-              {/* Atmospheric Vignette & Contrast Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/60 pointer-events-none" />
-              <div className="absolute inset-0 bg-radial-at-c from-transparent via-black/25 to-black/85 pointer-events-none" />
-            </motion.div>
-          </AnimatePresence>
-        </div>
+      <section className="relative w-full border-b border-white/10 pt-10 sm:pt-16 pb-14 sm:pb-20 overflow-hidden">
+        <div 
+          className="absolute inset-0 pointer-events-none opacity-[0.035]"
+          style={{
+            backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)',
+            backgroundSize: '28px 28px'
+          }}
+        />
 
-        {/* Top Documentary Navigation Header inside the frame */}
-        <div className="relative z-20 flex items-center justify-between border-b border-white/15 pb-4 sm:pb-6 text-xs font-bold tracking-widest text-white/90">
-          
-          {/* Left: About Studio Navigation */}
-          <div className="flex items-center gap-4 sm:gap-6">
-            <button 
-              type="button"
-              onClick={() => onNavigate('home')}
-              className="flex items-center gap-2 hover:text-[#ff6b00] transition-colors cursor-pointer group"
-            >
-              <Menu className="w-5 h-5 text-white group-hover:text-[#ff6b00] transition-colors" />
-              <span className="hidden sm:inline uppercase text-[11px] sm:text-xs">About Studio</span>
-            </button>
-            <span className="hidden md:inline text-white/40">•</span>
-            <button 
-              type="button"
-              onClick={() => {
-                sound.playClick();
-                setIsVideoModalOpen(true);
-              }}
-              className="hidden md:inline hover:text-[#ff6b00] transition-colors cursor-pointer uppercase text-[11px]"
-            >
-              Studio Reel
-            </button>
-          </div>
-
-          {/* Center: R'tson Studio Brand Badge */}
-          <div 
-            onClick={() => onNavigate('home')} 
-            className="flex items-center gap-1.5 cursor-pointer group"
-            title="R'tson Creations Studio"
-          >
-            <div className="flex items-center gap-1">
-              <span className="bg-white text-black px-1.5 py-0.5 font-mono font-black text-xs sm:text-sm tracking-tight rounded-xs group-hover:bg-[#ff6b00] transition-colors">
-                R
-              </span>
-              <span className="bg-white text-black px-1.5 py-0.5 font-mono font-black text-xs sm:text-sm tracking-tight rounded-xs group-hover:bg-[#ff6b00] transition-colors">
-                T
-              </span>
-              <span className="bg-white text-black px-1.5 py-0.5 font-mono font-black text-xs sm:text-sm tracking-tight rounded-xs group-hover:bg-[#ff6b00] transition-colors">
-                S
-              </span>
-            </div>
-            <span className="text-white font-mono text-xs sm:text-sm tracking-wider font-light lowercase">
-              studio
-            </span>
-          </div>
-
-          {/* Right: Studio Social Links */}
-          <div className="flex items-center gap-3 sm:gap-4 text-white/80 font-mono text-[11px]">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="hover:text-[#ff6b00] transition-colors font-bold">FB</a>
-            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="hover:text-[#ff6b00] transition-colors font-bold">X</a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-[#ff6b00] transition-colors font-bold">IG</a>
-            <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-[#ff6b00] transition-colors font-bold">YT</a>
-          </div>
-
-        </div>
-
-        {/* ========================================================================= */}
-        {/* CENTERPIECE: HUGE MONUMENTAL SECTOR TITLE WITH WELL-EFFECTED DEPTH        */}
-        {/* Dynamic sector name reflecting where digital talent solves problems       */}
-        {/* ========================================================================= */}
-        <div className="relative z-20 my-auto py-10 sm:py-16 md:py-20 text-center space-y-3 sm:space-y-4">
-          
-          {/* Eyebrow Kicker */}
-          <motion.div
-            key={`kicker-${activeSlide.id}`}
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] sm:tracking-[0.45em] uppercase text-white/90 drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)]"
-          >
-            {activeSlide.kicker}
-          </motion.div>
-
-          {/* Monumental Headline: "ENTERPRISE", "MINISTRIES", "COMMERCE", "EVENTS", "CREATORS" */}
-          <motion.h1
-            key={`title-${activeSlide.id}`}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-[120px] font-black tracking-[0.08em] sm:tracking-[0.18em] text-white uppercase select-none leading-none break-words"
-            style={{
-              textShadow: '0 6px 18px rgba(0,0,0,0.9), 0 25px 60px rgba(0,0,0,0.95), 0 0 90px rgba(255,107,0,0.35)'
-            }}
-          >
-            {activeSlide.giantTitle}
-          </motion.h1>
-
-          {/* Territory / Field of Impact Tag */}
-          <motion.div
-            key={`territory-${activeSlide.id}`}
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.5 }}
-            className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/60 border border-white/25 text-white text-[11px] sm:text-xs font-mono tracking-widest uppercase backdrop-blur-md shadow-2xl"
-          >
-            <Briefcase className="w-3.5 h-3.5 text-[#ff6b00]" />
-            <span className="font-bold text-[#ff6b00]">{activeSlide.territory}</span>
-            <span className="text-white/40">•</span>
-            <span className="text-zinc-300 font-mono text-[10px] hidden sm:inline">{activeSlide.serviceScope}</span>
-          </motion.div>
-
-        </div>
-
-        {/* ========================================================================= */}
-        {/* BOTTOM CONTROLS & PIN TIMELINE BAR                                        */}
-        {/* The pin moves smoothly along the interactive bar as the sector changes    */}
-        {/* ========================================================================= */}
-        <div className="relative z-20 flex flex-col space-y-4 border-t border-white/15 pt-4 sm:pt-6">
-          
-          {/* Upper row: Narrative Quote + Reel Button + Playback Control */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
-            {/* Left (5 cols): Impact & Problem-Solving Tagline */}
-            <div className="md:col-span-5 space-y-1 text-left">
-              <p className="text-xs sm:text-[13px] text-zinc-300 font-medium leading-relaxed max-w-md drop-shadow-md">
-                {activeSlide.tagline}
+            {/* Left Column (7 cols): Typography */}
+            <div className="lg:col-span-7 space-y-6 text-left">
+              
+              <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+                <span>ABOUT R'TSON CREATIONS</span>
+              </div>
+
+              {/* Main Headline from Blueprint Page 5 */}
+              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-white tracking-tight leading-[1.08]">
+                Creative thinking. Precise execution. Digital experiences that work.
+              </h1>
+
+              <p className="text-sm sm:text-base text-[#657181] leading-relaxed max-w-xl font-normal">
+                Founded by Brighton and directed with uncompromising pre-press rigor, R'tson Creations transforms complex briefs into high-converting visual assets, sculpted 3D church event posters, and responsive web platforms.
               </p>
-              <div className="flex items-center gap-2 text-[10px] font-mono text-[#ff8800]">
-                <span>{activeSlide.location}</span>
-                <span>•</span>
-                <span>{activeSlide.serviceScope}</span>
-              </div>
-            </div>
 
-            {/* Center (3 cols): Bordered "STUDIO SHOWCASE" CTA Button */}
-            <div className="md:col-span-3 flex items-center justify-start md:justify-center">
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setIsVideoModalOpen(true);
-                }}
-                className="w-full sm:w-auto px-6 py-2.5 sm:py-3 rounded-none border border-white/80 hover:border-[#ff6b00] hover:bg-[#ff6b00] hover:text-black text-white font-mono font-bold text-xs uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-xl backdrop-blur-xs flex items-center justify-center gap-2 group min-h-[44px]"
-              >
-                <Play className="w-3.5 h-3.5 fill-current" />
-                <span>Watch Studio Reel</span>
-              </button>
-            </div>
-
-            {/* Right (4 cols): Auto-Play / Pause Toggle & Direct Arrow Navigation */}
-            <div className="md:col-span-4 flex items-center justify-between md:justify-end gap-3 text-xs font-mono font-bold">
-              <button
-                type="button"
-                onClick={() => {
-                  sound.playClick();
-                  setIsAutoPlaying(!isAutoPlaying);
-                }}
-                className={`px-3 py-1.5 rounded-full border text-[11px] flex items-center gap-1.5 transition-colors cursor-pointer ${
-                  isAutoPlaying 
-                    ? 'bg-black/40 border-white/20 text-zinc-300 hover:text-white' 
-                    : 'bg-[#ff6b00] border-[#ff6b00] text-black font-black'
-                }`}
-                title={isAutoPlaying ? 'Pause automatic slideshow' : 'Play automatic slideshow'}
-              >
-                {isAutoPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-current" />}
-                <span>{isAutoPlaying ? 'Auto-Cycle' : 'Paused'}</span>
-              </button>
-
-              <div className="flex items-center gap-1">
-                <button 
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
                   type="button"
-                  onClick={handlePrevSlide}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#ff6b00] transition-colors cursor-pointer"
-                  title="Previous Digital Sector"
-                  aria-label="Previous sector"
+                  onClick={() => onNavigate('order')}
+                  className="px-6 sm:px-8 py-3.5 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 transition-all shadow-lg shadow-[#ff6b00]/20 cursor-pointer"
                 >
-                  <ArrowLeft className="w-5 h-5" />
+                  <span>START A PROJECT</span>
+                  <span className="text-black font-black text-[10px]">■</span>
                 </button>
-                <button 
+
+                <button
                   type="button"
-                  onClick={handleNextSlide}
-                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-white hover:text-[#ff6b00] transition-colors cursor-pointer"
-                  title="Next Digital Sector"
-                  aria-label="Next sector"
+                  onClick={() => onNavigate('products')}
+                  className="px-6 py-3.5 rounded bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center gap-2"
                 >
-                  <ArrowRight className="w-5 h-5" />
+                  <span>VIEW CATALOGUE</span>
+                  <ArrowRight className="w-4 h-4 text-[#ff6b00]" />
                 </button>
               </div>
+
             </div>
 
-          </div>
+            {/* Right Column (5 cols): FEATURED VISUAL / PROJECT IMAGE */}
+            <div className="lg:col-span-5 relative flex items-center justify-center">
+              <div className="relative w-full max-w-[440px] rounded-2xl overflow-hidden border border-white/15 bg-[#151e2c] shadow-2xl group">
+                <div className="px-4 py-2.5 bg-[#101722]/90 border-b border-white/10 flex items-center justify-between text-[11px] font-mono text-[#657181]">
+                  <span className="text-white font-bold tracking-wider uppercase text-[10px]">
+                    STUDIO ATELIER
+                  </span>
+                  <span className="text-[#ff6b00] font-bold">HARARE &bull; WORLDWIDE</span>
+                </div>
 
-          {/* ===================================================================== */}
-          {/* THE PIN TIMELINE BAR: The pin actively slides as sectors change       */}
-          {/* ===================================================================== */}
-          <div className="relative w-full pt-6 pb-2">
-            
-            {/* Background Rail Track */}
-            <div className="relative w-full h-1.5 bg-white/20 rounded-full overflow-visible">
-              
-              {/* Subtle Auto-cycle Progress Glow along the track */}
-              <div 
-                className="absolute top-0 left-0 h-full bg-[#ff6b00] rounded-full transition-all duration-75 ease-linear opacity-70"
-                style={{ 
-                  width: `${(activeSlideIndex / (DOCUMENTARY_SLIDES.length - 1)) * 100}%` 
-                }}
-              />
-
-              {/* THE ANIMATED PIN: Smoothly transitions along the rail */}
-              <motion.div
-                className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none"
-                animate={{ left: `${pinPercentage}%` }}
-                transition={{ type: "spring", stiffness: 280, damping: 28 }}
-              >
-                {/* Floating Location Pin Marker */}
-                <div className="relative flex items-center justify-center">
-                  <div className="w-7 h-7 rounded-full bg-[#ff6b00] text-black shadow-[0_0_20px_#ff6b00] flex items-center justify-center border-2 border-white">
-                    <MapPin className="w-4 h-4 fill-black stroke-black" />
+                <div className="relative aspect-[4/3] overflow-hidden bg-black/40">
+                  <img 
+                    src={brightonFounderImg} 
+                    alt="Brighton Creative Director at Studio Workstation" 
+                    className="w-full h-full object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-700" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101722] via-transparent to-transparent opacity-80" />
+                  
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#101722]/90 border border-white/15 backdrop-blur-md">
+                    <div className="text-[10px] font-mono text-[#ff6b00] uppercase font-bold">
+                      Brighton (Takudzwa)
+                    </div>
+                    <div className="text-sm font-black text-white">
+                      Creative Lead &amp; Technical Director
+                    </div>
                   </div>
-                  {/* Pulsating Radar Ping */}
-                  <div className="absolute -inset-1.5 rounded-full bg-[#ff6b00] animate-ping opacity-75" />
                 </div>
-
-                {/* Floating Active Label Tooltip attached to Pin */}
-                <div className="absolute -top-7 whitespace-nowrap px-2 py-0.5 rounded bg-black/90 border border-[#ff6b00] text-[9.5px] font-mono font-bold text-[#ff6b00] tracking-wider uppercase shadow-xl">
-                  📍 {activeSlide.label}
-                </div>
-              </motion.div>
-
-              {/* Milestone Stop Nodes along the Track */}
-              {DOCUMENTARY_SLIDES.map((slide, idx) => {
-                const nodePercent = (idx / (DOCUMENTARY_SLIDES.length - 1)) * 100;
-                const isSelected = idx === activeSlideIndex;
-                return (
-                  <button
-                    key={`node-${slide.id}`}
-                    type="button"
-                    onClick={() => handleSelectSlide(idx)}
-                    className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 z-20 group cursor-pointer p-2"
-                    style={{ left: `${nodePercent}%` }}
-                    title={`Switch to ${slide.label}`}
-                  >
-                    <div className={`w-3 h-3 rounded-full border-2 transition-all duration-300 ${
-                      isSelected 
-                        ? 'bg-[#ff6b00] border-white scale-125' 
-                        : 'bg-black border-white/60 group-hover:border-[#ff6b00] group-hover:scale-110'
-                    }`} />
-                  </button>
-                );
-              })}
-
-            </div>
-
-            {/* Labels beneath the track corresponding to each pin stop */}
-            <div className="relative w-full flex items-center justify-between pt-4 overflow-x-auto scrollbar-none">
-              {DOCUMENTARY_SLIDES.map((slide, idx) => {
-                const isSelected = idx === activeSlideIndex;
-                return (
-                  <button
-                    key={`label-${slide.id}`}
-                    type="button"
-                    onClick={() => handleSelectSlide(idx)}
-                    className={`text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer text-center px-1 min-h-[32px] flex flex-col items-center justify-center ${
-                      isSelected
-                        ? 'text-[#ff6b00] font-black scale-105'
-                        : 'text-zinc-400 hover:text-white'
-                    }`}
-                  >
-                    <span>{slide.label}</span>
-                    <span className="text-[9px] font-normal text-zinc-500 hidden md:block">
-                      {slide.location.split('•')[0].trim()}
-                    </span>
-                  </button>
-                );
-              })}
+              </div>
             </div>
 
           </div>
-
         </div>
-
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. WHERE DIGITAL TALENT SOLVES PROBLEMS & DRIVES GROWTH                   */}
-      {/* Editorial layout detailing origin, design philosophy, tools & standards    */}
+      {/* 3 SUMMARY CARDS (Blueprint Page 5)                                        */}
+      {/* 1. Who we are: Concise intro to studio & creative/tech capabilities        */}
+      {/* 2. Who we serve: Businesses, ministries, events, creators, organisations  */}
+      {/* 3. What sets us apart: Craft, communication, thoughtful design, production */}
       {/* ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 space-y-20">
-        
-        {/* Chapter 01: Where Digital Talent Creates Value */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          
-          <div className="lg:col-span-5 space-y-5 text-left">
-            <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
-              Digital Studio Chapter 01
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-              Where Digital Talent <br />
-              Solves Real Problems.
-            </h2>
-            <p className="text-sm text-zinc-300 leading-relaxed font-normal">
-              Brighton founded R'tson Creations on a single principle: that high-end digital design and pre-press precision should be a driving catalyst for growing businesses, international ministries, and modern organizations.
-            </p>
-            <p className="text-sm text-zinc-400 leading-relaxed font-normal">
-              By replacing generic templates with custom mathematical 3D gold extrusion, strict pre-press color separations, and strategic art direction, our digital studio serves corporate tech ventures, church conferences, retail FMCG brands, and global creators across Africa, the UK, and the USA.
-            </p>
+      <section className="relative w-full py-14 sm:py-16 border-b border-white/10 bg-[#101722]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+            
+            {/* Card 1: Who We Are */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 text-left hover:border-white/25 transition-all">
+              <div className="w-10 h-10 rounded-lg bg-[#ff6b00]/10 border border-[#ff6b00]/30 flex items-center justify-center text-[#ff6b00]">
+                <Compass className="w-5 h-5" />
+              </div>
+              <h2 className="text-lg font-black text-white">
+                Who We Are
+              </h2>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                A specialized graphic design and software studio combining world-class 3D typography with strict European FOGRA39 commercial offset print standards. Directed by Brighton in Harare, serving clients worldwide.
+              </p>
+            </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            {/* Card 2: Who We Serve */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 text-left hover:border-white/25 transition-all">
+              <div className="w-10 h-10 rounded-lg bg-[#ff6b00]/10 border border-[#ff6b00]/30 flex items-center justify-center text-[#ff6b00]">
+                <Users className="w-5 h-5" />
+              </div>
+              <h2 className="text-lg font-black text-white">
+                Who We Serve
+              </h2>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Businesses, church ministries, executive summits, retail manufacturers, and digital creators across Southern Africa, the UK, and the USA seeking visual credibility and measurable engagement.
+              </p>
+            </div>
+
+            {/* Card 3: What Sets Us Apart */}
+            <div className="rounded-2xl bg-[#151e2c] border border-white/10 p-6 space-y-4 text-left hover:border-white/25 transition-all">
+              <div className="w-10 h-10 rounded-lg bg-[#ff6b00]/10 border border-[#ff6b00]/30 flex items-center justify-center text-[#ff6b00]">
+                <Award className="w-5 h-5" />
+              </div>
+              <h2 className="text-lg font-black text-white">
+                What Sets Us Apart
+              </h2>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Uncompromising craft, direct WhatsApp communication, thoughtful design systems, and total production awareness that eliminates costly printing errors before plates ever touch press.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* CAPABILITY AREAS: 5 ARENAS WITH DYNAMIC BACKGROUNDS & SLIDING PIN RAIL     */}
+      {/* Enterprise, Ministries, Commerce, Events, and Creators                    */}
+      {/* ========================================================================= */}
+      <section className="relative w-full border-b border-white/10 bg-[#151e2c] py-16 sm:py-20 overflow-hidden">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-10 text-left">
+          
+          <div className="space-y-2">
+            <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+              CAPABILITY ARENAS
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              Where Our Digital Talent Delivers Impact
+            </h2>
+            <p className="text-xs sm:text-sm text-[#657181] max-w-xl">
+              Explore the five sectors where our visual systems, pre-press standards, and digital platforms empower leaders.
+            </p>
+          </div>
+
+          {/* Interactive Slide Viewer Container */}
+          <div className="relative w-full rounded-2xl overflow-hidden border border-white/15 bg-black min-h-[440px] sm:min-h-[500px] flex flex-col justify-between p-6 sm:p-10 shadow-2xl">
+            
+            {/* Dynamic Background Image */}
+            <div className="absolute inset-0 z-0">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide.id}
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute inset-0"
+                >
+                  <img 
+                    src={activeSlide.image} 
+                    alt={activeSlide.label} 
+                    className="w-full h-full object-cover filter brightness-75 contrast-110" 
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/60 pointer-events-none" />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Slide Top Info */}
+            <div className="relative z-10 flex items-center justify-between text-xs font-mono">
+              <span className="px-3 py-1 rounded bg-[#ff6b00] text-black font-black uppercase tracking-wider text-[11px]">
+                {activeSlide.label} ARENA
+              </span>
+              <span className="text-white/80 font-bold hidden sm:inline">
+                {activeSlide.location}
+              </span>
+            </div>
+
+            {/* Slide Center Content */}
+            <div className="relative z-10 space-y-4 max-w-2xl py-6">
+              <div className="text-xs font-mono text-[#ff6b00] uppercase font-bold tracking-widest">
+                {activeSlide.kicker}
+              </div>
+              <h3 className="text-3xl sm:text-5xl font-black text-white tracking-tight leading-none drop-shadow-md">
+                {activeSlide.giantTitle}
+              </h3>
+              <p className="text-sm sm:text-base text-white/90 leading-relaxed font-medium">
+                {activeSlide.tagline}
+              </p>
+              <div className="p-3 rounded-lg bg-black/50 border border-white/10 text-xs italic text-[#ff6b00] backdrop-blur-xs">
+                "{activeSlide.quote}"
+              </div>
+            </div>
+
+            {/* Slide Bottom Sliding Location Pin Rail */}
+            <div className="relative z-10 w-full pt-6 border-t border-white/15 space-y-3">
+              <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
+                <span>SECTOR EXPLORATION RAIL</span>
+                <span className="text-[#ff6b00] font-bold">0{activeSlideIndex + 1} / 05</span>
+              </div>
+
+              {/* Rail Track with Animated Pin */}
+              <div className="relative w-full h-1.5 rounded-full bg-white/20">
+                <motion.div 
+                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#ff6b00] border-2 border-white shadow-lg cursor-pointer"
+                  style={{ left: `calc(${pinPercentage}% - 8px)` }}
+                  animate={{ left: `calc(${pinPercentage}% - 8px)` }}
+                  transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                />
+              </div>
+
+              {/* 5 Sector Switcher Buttons */}
+              <div className="grid grid-cols-5 gap-2 pt-2">
+                {DOCUMENTARY_SLIDES.map((slide, idx) => {
+                  const isSelected = idx === activeSlideIndex;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => handleSelectSlide(idx)}
+                      className={`py-2 px-1 rounded text-center transition-all cursor-pointer ${
+                        isSelected 
+                          ? 'bg-[#ff6b00] text-black font-black shadow-md' 
+                          : 'bg-black/40 text-zinc-400 hover:text-white hover:bg-black/60 border border-white/10'
+                      }`}
+                    >
+                      <div className="text-[10px] sm:text-xs font-mono uppercase font-bold truncate">
+                        {slide.label}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* OUR PROCESS (Blueprint Page 5)                                            */}
+      {/* Discover → Concept → Create → Refine → Deliver                            */}
+      {/* Use a simple timeline rather than long blocks of text                     */}
+      {/* ========================================================================= */}
+      <section className="relative w-full py-16 sm:py-24 border-b border-white/10 bg-[#101722]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 space-y-12 text-left">
+          
+          <div className="space-y-3 max-w-xl">
+            <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+              STUDIO METHODOLOGY
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
+              Our 5-Stage Production Timeline
+            </h2>
+            <p className="text-xs sm:text-sm text-[#657181]">
+              A structured creative progression designed to align expectations, eliminate delays, and deliver press-ready perfection.
+            </p>
+          </div>
+
+          {/* 5-Step Timeline Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            
+            {/* Step 1: Discover */}
+            <div className="rounded-xl bg-[#151e2c] border border-white/10 p-5 space-y-3 text-left">
+              <span className="text-xl font-mono font-black text-[#ff6b00]">01</span>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                Discover
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Clarify target audience, physical print medium, color profile, and core messaging requirements.
+              </p>
+            </div>
+
+            {/* Step 2: Concept */}
+            <div className="rounded-xl bg-[#151e2c] border border-white/10 p-5 space-y-3 text-left">
+              <span className="text-xl font-mono font-black text-[#ff6b00]">02</span>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                Concept
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Sculpt custom 3D typography, directional studio lighting layouts, and composition hierarchy.
+              </p>
+            </div>
+
+            {/* Step 3: Create */}
+            <div className="rounded-xl bg-[#151e2c] border border-white/10 p-5 space-y-3 text-left">
+              <span className="text-xl font-mono font-black text-[#ff6b00]">03</span>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                Create
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                High-resolution artwork assembly with frequency-separated portraits, shaders, and bleed margins.
+              </p>
+            </div>
+
+            {/* Step 4: Refine */}
+            <div className="rounded-xl bg-[#151e2c] border border-white/10 p-5 space-y-3 text-left">
+              <span className="text-xl font-mono font-black text-[#ff6b00]">04</span>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                Refine
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Live client proofing portal with pixel-level feedback, rapid adjustments, and WhatsApp review.
+              </p>
+            </div>
+
+            {/* Step 5: Deliver */}
+            <div className="rounded-xl bg-[#151e2c] border border-white/10 p-5 space-y-3 text-left">
+              <span className="text-xl font-mono font-black text-[#ff6b00]">05</span>
+              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                Deliver
+              </h3>
+              <p className="text-xs text-[#657181] leading-relaxed">
+                Commercial 300 DPI CMYK offset files, master vector assets, and optimized web packages.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* ========================================================================= */}
+      {/* ABOUT FINAL CALL TO ACTION                                                */}
+      {/* ========================================================================= */}
+      <section className="relative w-full py-16 sm:py-20 bg-[#151e2c]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="rounded-2xl bg-[#101722] border border-white/15 p-8 sm:p-12 text-left flex flex-col md:flex-row md:items-center justify-between gap-8 shadow-2xl">
+            <div className="space-y-3 max-w-xl">
+              <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
+                PARTNER WITH OUR ATELIER
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
+                Ready to elevate your project with world-class digital craft?
+              </h2>
+              <p className="text-xs sm:text-sm text-[#657181]">
+                Connect directly with Brighton and our studio desk to discuss your upcoming event, brand identity, or web development project.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 shrink-0">
               <button
                 type="button"
                 onClick={() => onNavigate('order')}
-                className="px-6 py-3 rounded-full bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-[#ff6b00]/30 transition-all hover:scale-105 active:scale-95 cursor-pointer min-h-[44px]"
+                className="px-6 sm:px-8 py-3.5 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#ff6b00]/25 cursor-pointer hover:scale-[1.02] active:scale-95"
               >
-                <span>Commission A Project</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>START A PROJECT</span>
+                <span className="text-black font-black text-[10px]">■</span>
               </button>
 
               <button
                 type="button"
-                onClick={() => onNavigate('products')}
-                className="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-xs uppercase tracking-wider border border-white/20 transition-colors cursor-pointer min-h-[44px]"
+                onClick={() => {
+                  sound.playClick();
+                  onNavigate('contact');
+                }}
+                className="px-6 sm:px-8 py-3.5 rounded bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer"
               >
-                <span>Explore Services &amp; Rates</span>
+                <span>CONTACT US</span>
+                <ArrowRight className="w-4 h-4 text-[#ff6b00]" />
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="lg:col-span-7 relative">
-            <div className="rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-[#161a22] aspect-[16/10] relative group">
-              <img 
-                src={brightonFounderImg} 
-                alt="Brighton Creative Director" 
-                className="w-full h-full object-cover grayscale contrast-115 group-hover:grayscale-0 transition-all duration-700" 
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80" />
-              
-              <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between text-left">
-                <div>
-                  <h3 className="text-lg font-black text-white">Brighton (Takudzwa)</h3>
-                  <p className="text-xs text-zinc-300 font-mono">Creative Lead &amp; Pre-Press Director &bull; R'tson Creations</p>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-[#ff6b00] text-black flex items-center justify-center font-black text-xs shadow-md">
-                  RC
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </section>
-
-        {/* Chapter 02: Core Pillars of Digital Craft */}
-        <section className="space-y-10 text-left">
-          
-          <div className="border-b border-white/10 pb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
-                Digital Studio Chapter 02
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                The Pillars of High-Impact Digital Craft
-              </h2>
-            </div>
-            <p className="text-xs text-zinc-400 font-mono max-w-xs">
-              Calibrated for maximum emotional resonance, brand credibility, and commercial conversion.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            
-            <div className="rounded-3xl bg-[#141820] border border-white/10 p-6 space-y-4 shadow-xl text-left hover:border-white/20 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center font-bold">
-                <Flame className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-black text-white">Volumetric 3D Brand Assets</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                Every title and logo is sculpted with custom volumetric bevels, metallic chrome/gold shaders, and realistic lighting that leaps off physical print boards and digital feeds.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-[#141820] border border-white/10 p-6 space-y-4 shadow-xl text-left hover:border-white/20 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center font-bold">
-                <Wand2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-black text-white">Frequency Separation Retouch</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                Guest minister portraits, executive headshots, and model imagery isolated with hair-strand precision, authentic skin pore retention, and directional studio rim lights.
-              </p>
-            </div>
-
-            <div className="rounded-3xl bg-[#141820] border border-white/10 p-6 space-y-4 shadow-xl text-left hover:border-white/20 transition-all">
-              <div className="w-10 h-10 rounded-xl bg-[#ff6b00]/15 text-[#ff6b00] flex items-center justify-center font-bold">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-lg font-black text-white">FOGRA39 Commercial Pre-Press</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-                Calibrated against international press standards with full bleed margins, total ink limit compliance, and zero pixelation on billboard scaling.
-              </p>
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* Chapter 03: Direct Call to Action */}
-        <section className="rounded-3xl bg-gradient-to-r from-[#141820] via-[#1a202c] to-[#141820] border border-white/15 p-8 sm:p-12 text-center space-y-6 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-[#ff6b00]/10 rounded-full blur-3xl pointer-events-none" />
-          
-          <span className="text-xs font-mono font-bold tracking-widest text-[#ff6b00] uppercase">
-            Work With Our Atelier
-          </span>
-
-          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight max-w-2xl mx-auto">
-            Ready to Put World-Class Digital Talent to Work?
-          </h2>
-
-          <p className="text-xs sm:text-sm text-zinc-300 max-w-xl mx-auto leading-relaxed">
-            Whether preparing for an enterprise rebrand, a Sunday worship conference, retail packaging rollout, or digital campaign, Brighton and our atelier are ready to deliver.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigate('order')}
-              className="px-8 py-3.5 rounded-full bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-xl shadow-[#ff6b00]/30 transition-transform hover:scale-105 active:scale-95 cursor-pointer min-h-[44px]"
-            >
-              <span>Commission Custom Artwork</span>
-              <ArrowRight className="w-4 h-4 stroke-[3]" />
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigate('retouch')}
-              className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider border border-white/20 transition-colors cursor-pointer min-h-[44px]"
-            >
-              <span>Explore AI Retouch Desk</span>
-            </button>
-          </div>
-        </section>
-
-      </div>
-
-      {/* Video Modal for Studio Documentary Trailer */}
+      {/* Video Modal for Studio Documentary */}
       {isVideoModalOpen && (
         <StudioVideoModal 
           isOpen={isVideoModalOpen} 
