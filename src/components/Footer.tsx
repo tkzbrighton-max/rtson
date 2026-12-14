@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({
   }, []);
 
   return (
-    <footer id="app-footer" className="relative z-10 bg-[#101722] text-slate-300 border-t border-white/10 pt-14 pb-0 overflow-hidden shadow-2xl">
+    <footer id="app-footer" className="relative z-10 bg-[#12161f] text-slate-300 border-t border-white/10 pt-14 pb-0 overflow-hidden shadow-2xl">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 pb-12 space-y-12">
         
         {/* Top Studio Grid: Bio, Service Directory & Direct Contact */}
@@ -57,18 +57,25 @@ export const Footer: React.FC<FooterProps> = ({
           
           {/* Brand & Studio Mission */}
           <div className="md:col-span-5 space-y-4">
-            <RtsonLogo size="lg" textColor="light" showSubtitle={true} />
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-full bg-[#d4f836] text-black flex items-center justify-center font-black text-xs shadow-md">
+                <span>✱</span>
+              </div>
+              <span className="font-bold text-lg tracking-tight text-white">
+                R'tson <span className="text-zinc-400 font-normal">Creations</span>
+              </span>
+            </div>
 
             <p className="text-xs text-slate-400 max-w-sm leading-relaxed">
               Professional full-stack software and graphic design studio specializing in Corporate Websites, Custom Web Apps, Mobile UI/UX, 3D Church Posters, Brand Identities, and Pre-Press Print Art.
             </p>
 
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-300 pt-1">
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#181c24] border border-white/10 text-[11px] text-zinc-300">
-                <Clock className="w-3.5 h-3.5 text-[#ff6b00]" /> Dedicated Craftsmanship
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-zinc-300">
+                <Clock className="w-3.5 h-3.5 text-[#d4f836]" /> Dedicated Craftsmanship
               </span>
-              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#181c24] border border-white/10 text-[11px] text-zinc-300">
-                <Printer className="w-3.5 h-3.5 text-[#ff6b00]" /> 300 DPI Pre-Press Ready
+              <span className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-zinc-300">
+                <Printer className="w-3.5 h-3.5 text-[#d4f836]" /> 300 DPI Pre-Press Ready
               </span>
             </div>
           </div>
@@ -76,14 +83,14 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Product & Service Directory */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d4f836]"></span>
               Studio Catalogue
             </h4>
             <ul className="space-y-2 text-xs text-zinc-400">
               <li>
                 <button
                   onClick={() => onSelectCategory('all')}
-                  className="hover:text-[#ff6b00] transition-colors cursor-pointer text-left"
+                  className="hover:text-[#d4f836] transition-colors cursor-pointer text-left"
                 >
                   All Showcase Artwork
                 </button>
@@ -91,7 +98,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('church_flyer')}
-                  className="hover:text-[#ff6b00] transition-colors cursor-pointer text-left text-zinc-300"
+                  className="hover:text-[#d4f836] transition-colors cursor-pointer text-left text-zinc-300"
                 >
                   Church & Ministry 3D Flyers
                 </button>
@@ -99,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('website_design')}
-                  className="hover:text-[#ff6b00] transition-colors cursor-pointer text-left"
+                  className="hover:text-[#d4f836] transition-colors cursor-pointer text-left"
                 >
                   Websites & Landing Pages
                 </button>
@@ -107,23 +114,15 @@ export const Footer: React.FC<FooterProps> = ({
               <li>
                 <button
                   onClick={() => onSelectCategory('web_app')}
-                  className="hover:text-[#ff6b00] transition-colors cursor-pointer text-left"
+                  className="hover:text-[#d4f836] transition-colors cursor-pointer text-left"
                 >
                   Custom Web Applications
                 </button>
               </li>
               <li>
                 <button
-                  onClick={() => onSelectCategory('mobile_app')}
-                  className="hover:text-[#ff6b00] transition-colors cursor-pointer text-left"
-                >
-                  Mobile App UI/UX
-                </button>
-              </li>
-              <li>
-                <button
                   onClick={() => onSelectCategory('branding')}
-                  className="hover:text-[#ff6b00] transition-colors cursor-pointer text-left"
+                  className="hover:text-[#d4f836] transition-colors cursor-pointer text-left"
                 >
                   Vector Logos & Branding
                 </button>
@@ -134,7 +133,7 @@ export const Footer: React.FC<FooterProps> = ({
           {/* Direct WhatsApp & Studio Channels */}
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#ff6b00]"></span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#d4f836]"></span>
               Direct Communication Desk
             </h4>
             
@@ -142,14 +141,14 @@ export const Footer: React.FC<FooterProps> = ({
               <a
                 href="mailto:info@rtsoncreations.co.zw?subject=Studio%20Inquiry%20from%20Footer"
                 onClick={() => sound.playChime()}
-                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black transition-all cursor-pointer shadow-md shadow-[#ff6b00]/20 min-h-[44px]"
+                className="flex items-center gap-2.5 p-3 rounded-xl bg-[#d4f836] hover:bg-[#c4ec2a] text-black font-black transition-all cursor-pointer shadow-md shadow-[#d4f836]/20 min-h-[44px]"
               >
                 <Mail className="w-4 h-4 text-black shrink-0" />
                 <span className="lowercase font-mono text-xs font-black">info@rtsoncreations.co.zw</span>
               </a>
 
-              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-zinc-300">
-                <MapPin className="w-4 h-4 text-[#ff6b00] shrink-0" />
+              <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-black/40 border border-white/10 text-zinc-300">
+                <MapPin className="w-4 h-4 text-[#d4f836] shrink-0" />
                 <span>Harare, Zimbabwe • Worldwide Delivery</span>
               </div>
             </div>
@@ -158,13 +157,13 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="flex flex-col sm:flex-row gap-2 pt-1">
                 <button
                   onClick={() => onNavigate('contact')}
-                  className="flex-1 text-center py-2.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer bg-neutral-900 border border-neutral-700 text-white hover:border-[#ff6b00] hover:text-[#ff6b00] min-h-[44px]"
+                  className="flex-1 text-center py-2.5 px-3 rounded-full text-xs font-bold transition-all cursor-pointer bg-white/5 border border-white/10 text-white hover:border-[#d4f836] hover:text-[#d4f836] min-h-[44px]"
                 >
                   Contact Us
                 </button>
                 <button
                   onClick={() => onNavigate('order')}
-                  className="flex-1 text-center py-2.5 px-3 rounded-xl text-xs font-black uppercase tracking-wider transition-all cursor-pointer bg-[#ff6b00] hover:bg-[#ff7a00] text-black shadow-sm min-h-[44px]"
+                  className="flex-1 text-center py-2.5 px-3 rounded-full text-xs font-black uppercase tracking-wider transition-all cursor-pointer bg-[#d4f836] hover:bg-[#c4ec2a] text-black shadow-sm min-h-[44px]"
                 >
                   Start Order
                 </button>

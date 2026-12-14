@@ -69,48 +69,95 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="w-full bg-[#101722] text-white border-b border-white/10 sticky top-0 z-50 backdrop-blur-md">
+    <header className="w-full bg-[#12161f]/90 text-white border-b border-white/10 sticky top-0 z-50 backdrop-blur-md">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
         
-        {/* Brand Logo Left: R'TSON CREATIONS */}
+        {/* Brand Logo Left: Electric Lime Badge + R'tson Creations */}
         <div 
           onClick={() => handleLinkClick('home')} 
-          className="flex items-center gap-3 cursor-pointer shrink-0"
+          className="flex items-center gap-2.5 cursor-pointer shrink-0"
         >
-          <div className="flex items-center gap-2">
-            <span className="font-black text-base sm:text-lg tracking-wider text-white uppercase">
-              R'TSON <span className="text-[#ff6b00]">CREATIONS</span>
-            </span>
+          {/* Signature 8-point flower badge in electric lime #d4f836 */}
+          <div className="w-6 h-6 rounded-full bg-[#d4f836] text-black flex items-center justify-center font-black text-xs shadow-md">
+            <span>✱</span>
           </div>
+          <span className="font-bold text-base sm:text-lg tracking-tight text-white">
+            R'tson <span className="text-zinc-400 font-normal">Creations</span>
+          </span>
         </div>
 
-        {/* Center Primary Links: HOME ABOUT SERVICES RETOUCH CONTACT (Clean unboxed typography) */}
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-bold uppercase tracking-wider">
-          {navLinks.map((link) => {
-            const isActive = activePage === link.id;
-            return (
-              <button
-                key={link.id}
-                onClick={() => handleLinkClick(link.id)}
-                className={`relative py-2 transition-all cursor-pointer whitespace-nowrap ${
-                  isActive 
-                    ? 'text-white font-black' 
-                    : 'text-[#657181] hover:text-white'
-                }`}
-              >
-                <span>{link.label}</span>
-                {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#ff6b00]" />
-                )}
-              </button>
-            );
-          })}
+        {/* Center Primary Links with Subtle Chevrons & Pill Button */}
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-xs font-medium">
+          <button
+            onClick={() => handleLinkClick('home')}
+            className={`flex items-center gap-1 transition-colors cursor-pointer ${
+              activePage === 'home' ? 'text-white font-bold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            <span>Home</span>
+            <span className="text-[10px] text-zinc-400">▾</span>
+          </button>
+
+          <button
+            onClick={() => handleLinkClick('products')}
+            className={`flex items-center gap-1 transition-colors cursor-pointer ${
+              activePage === 'products' ? 'text-white font-bold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            <span>Services</span>
+            <span className="text-[10px] text-zinc-400">▾</span>
+          </button>
+
+          <button
+            onClick={() => handleLinkClick('products')}
+            className={`flex items-center gap-1 transition-colors cursor-pointer ${
+              activePage === 'products' ? 'text-white font-bold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            <span>Showcase</span>
+            <span className="text-[10px] text-zinc-400">▾</span>
+          </button>
+
+          <button
+            onClick={() => handleLinkClick('about')}
+            className={`flex items-center gap-1 transition-colors cursor-pointer ${
+              activePage === 'about' ? 'text-white font-bold' : 'text-zinc-300 hover:text-white'
+            }`}
+          >
+            <span>About</span>
+            <span className="text-[10px] text-zinc-400">▾</span>
+          </button>
+
+          {/* Frosted Glass Pill Button for Retouch Lab (Mirrors "Insight" in Finovate design) */}
+          <button
+            onClick={() => handleLinkClick('retouch')}
+            className={`px-3.5 py-1 rounded-full text-xs font-medium transition-all cursor-pointer backdrop-blur-md ${
+              activePage === 'retouch'
+                ? 'bg-white text-black font-bold shadow-md'
+                : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'
+            }`}
+          >
+            Retouch Lab
+          </button>
         </nav>
 
-        {/* Right: Admin (if visible) + "START A PROJECT ■" Button */}
+        {/* Right: Search Circle + Admin + Lime CTA Pill */}
         <div className="flex items-center gap-3 shrink-0">
           
-          {/* Admin Terminal Button (Visible to Owner) */}
+          {/* Circular Glass Search / Quick Action Button */}
+          <button
+            type="button"
+            onClick={() => handleLinkClick('products')}
+            className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer shadow-sm"
+            title="Search & Explore Catalogue"
+          >
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </button>
+
+          {/* Admin Terminal Button (Owner Only) */}
           {isAdminVisible && (
             <button
               type="button"
@@ -118,22 +165,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 sound.playClick();
                 onOpenAdmin();
               }}
-              className="px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 text-[#ff6b00] font-mono font-bold text-[11px] flex items-center gap-1.5 transition-all border border-white/10 cursor-pointer"
+              className="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-[#d4f836] font-mono font-bold text-[11px] flex items-center gap-1.5 transition-all border border-white/10 cursor-pointer"
               title="Designer Admin Terminal (Owner)"
             >
-              <Lock className="w-3 h-3 text-[#ff6b00]" />
+              <Lock className="w-3 h-3 text-[#d4f836]" />
               <span className="hidden sm:inline">Admin</span>
             </button>
           )}
 
-          {/* Primary Blueprint CTA: START A PROJECT ■ */}
+          {/* Electric Chartreuse Pill CTA (Exact match to "Contact Us" in Finovate) */}
           <button
             type="button"
-            onClick={() => handleLinkClick('order')}
-            className="px-4 sm:px-5 py-2.5 sm:py-3 rounded bg-[#ff6b00] hover:bg-[#ff7a00] text-black font-black text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer flex items-center gap-2 group hover:shadow-lg hover:shadow-[#ff6b00]/20 active:scale-95 shrink-0"
+            onClick={() => handleLinkClick('contact')}
+            className="px-5 py-2 sm:py-2.5 rounded-full bg-[#d4f836] hover:bg-[#c4ec2a] text-black font-bold text-xs tracking-tight transition-transform hover:scale-105 active:scale-95 shadow-md shadow-[#d4f836]/20 cursor-pointer flex items-center gap-1.5 shrink-0"
           >
-            <span>START A PROJECT</span>
-            <span className="text-black font-black text-[10px]">■</span>
+            <span>Contact Us</span>
           </button>
 
           {/* Mobile Hamburger Toggle */}
@@ -143,10 +189,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               sound.playClick();
               setMobileMenuOpen(!mobileMenuOpen);
             }}
-            className="md:hidden p-2 rounded text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="md:hidden p-2 rounded-full text-white hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Toggle Navigation Menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-white" /> : <Menu className="w-6 h-6 text-white" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-white" /> : <Menu className="w-5 h-5 text-white" />}
           </button>
 
         </div>
